@@ -110,10 +110,10 @@ function toggleRevealCard(cardEl) {
 ---
 
 ## 8. Success Criteria
-- [ ] Trang tải hoàn chỉnh không lỗi console/404 tại `http://localhost:8080`.
-- [ ] Không tràn ngang ở `375px`, `768px`, `1440px`; Cram Mode, Tìm kiếm (`/`), Lật thẻ, Copy AI, Dark Mode, `localStorage` và `@media print` đều hoạt động.
-- [ ] Toàn bộ 12 chương + Cheat Sheet + Thẻ Bẫy khớp 100% kiến thức trong `reference/`.
-- [ ] `git ls-files` sạch (không có `reference/` và `graphify-out/`), push thành công lên `https://github.com/binny-051/KHDL_Final.git` nhánh `main`.
+- [x] Trang tải hoàn chỉnh không lỗi console/404 tại `http://localhost:8080`.
+- [x] Không tràn ngang ở `375px`, `768px`, `1440px`; Cram Mode, Tìm kiếm (`/`), Lật thẻ, Copy AI, Dark Mode, `localStorage` và `@media print` đều hoạt động.
+- [x] Toàn bộ 12 chương + Cheat Sheet + Thẻ Bẫy khớp 100% kiến thức trong `reference/`.
+- [x] `git ls-files` sạch (không có `reference/` và `graphify-out/`), push thành công lên `https://github.com/binny-051/KHDL_Final.git` nhánh `main`.
 
 ---
 
