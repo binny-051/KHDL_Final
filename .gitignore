@@ -1,0 +1,8 @@
+# Tài liệu PDF và dữ liệu đồ thị nặng (không đẩy lên GitHub)
+reference/
+graphify-out/
+
+# Tệp hệ thống
+.DS_Store
+Thumbs.db
+desktop.ini
