@@ -168,6 +168,18 @@
       return;
     }
 
+    const masthead = !q.trim() && !state.cramOnly
+      ? `<header class="masthead">
+          <h1>Khoa học dữ liệu trong Kinh tế &amp; Kinh doanh</h1>
+          <div class="masthead-meta">
+            <span>12 chương trọng tâm</span>
+            <span>·</span>
+            <span>${DATA.cheatsheet.formulas.length} công thức chuẩn</span>
+            <span>·</span>
+            <span>${DATA.traps.length} thẻ bẫy &amp; đoán code</span>
+          </div>
+        </header>`
+      : '';
     const intro = `<p class="section-intro">Tóm tắt cốt lõi từ 12 bài giảng và Giáo trình NEU. Nhấn <strong>Đã ôn</strong> để lưu tiến độ hoặc <strong>Copy AI</strong> để hỏi thêm cùng <code>AGENT.md</code>.</p>`;
     const html = filtered
       .map((ch) => {
@@ -181,11 +193,13 @@
         const noteHtml = ch.textbookNote && (!state.cramOnly || matchesQuery(ch.textbookNote, q))
           ? `<div class="textbook-note"><strong>Bổ sung Giáo trình:</strong> ${highlightHtml(ch.textbookNote, q)}</div>`
           : '';
+        const cleanTitle = ch.title.replace(/^Chương \d+:\s*/, '');
+        const chTag = `CH ${String(ch.num).padStart(2, '0')}`;
         return `
           <article class="chapter-block" id="${ch.id}">
             <div class="chapter-head">
               <div>
-                <h2 class="chapter-title">${highlightHtml(escapeHtml(ch.title), q)}</h2>
+                <h2 class="chapter-title"><span class="chapter-num-pill">${chTag}</span>${highlightHtml(escapeHtml(cleanTitle), q)}</h2>
                 <span class="source-tag">${escapeHtml(ch.source)}</span>
               </div>
               <div class="chapter-meta">
@@ -211,7 +225,7 @@
       })
       .join('');
 
-    els.root.innerHTML = intro + html;
+    els.root.innerHTML = masthead + intro + html;
 
     els.root.querySelectorAll('[data-done-id]').forEach((btn) => {
       btn.addEventListener('click', () => {

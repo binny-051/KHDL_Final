@@ -1,4 +1,4 @@
-const CACHE_NAME = 'khdl-study-v1';
+const CACHE_NAME = 'khdl-study-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
