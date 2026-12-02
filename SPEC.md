@@ -9,10 +9,10 @@
 ---
 
 ## 1. Objective
-Xây dựng trang web **"Sổ tay ôn thi Khoa học dữ liệu (NEU)"** phục vụ ôn tập nhanh và tra cứu trước kỳ thi trên **iPhone, iPad và Laptop**, gồm 3 khu vực:
-1. **Tóm tắt 12 chương** (mỗi chương 5–7 ý cốt lõi + tag `Trọng tâm`, tích hợp kiến thức bổ sung từ `Giáo trình.pdf`).
-2. **Bảng tra cứu nhanh (Cheat Sheet)** (công thức đánh giá mô hình, chuẩn hóa dữ liệu và API Python/NumPy/Pandas/Scikit-learn).
-3. **Thẻ Bẫy & Đoán Output Code** (Active Recall: chạm vào thẻ để lật đáp án, trích từ ví dụ thật trong `reference/`).
+Xây dựng trang web **"Sổ tay ôn thi Khoa học dữ liệu (NEU)"** phục vụ ôn tập nhanh và tra cứu trước kỳ thi cuối kỳ trên **iPhone, iPad và Laptop**, bám sát **7 chuyên đề trọng tâm** trong `Review KHDL_Python.docx` và 3 tệp tổng hợp câu lệnh `.docx`, gồm 3 khu vực:
+1. **Tóm tắt 7 chương** (tổng hợp cốt lõi + nhãn `Trọng tâm` trên các ý quan trọng).
+2. **Bảng tra cứu nhanh (Cheat Sheet)** (3 công thức chuẩn hóa thang đo, 3 section câu lệnh Python/NumPy/Pandas, và kỹ thuật Tiền xử lý – Trực quan hóa Ch.5–7 kèm thanh chip lọc 1 chạm).
+3. **Thẻ Bẫy & Đoán Output Code** (Active Recall: chạm vào thẻ để lật đáp án, bao quát toàn bộ 10 điểm dễ nhầm lẫn trong Phụ lục + bẫy trực quan hóa Ch.7).
 
 ### User Stories & Acceptance Criteria
 - **Là sinh viên dùng iPhone (`375px`):** Tôi mở web bằng 1 tay, mở drawer mục lục hoặc gõ tìm kiếm mà màn hình không bị zoom hay tràn ngang, chạm trực tiếp vào thẻ bẫy để lật đáp án.

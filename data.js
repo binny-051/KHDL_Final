@@ -3,543 +3,463 @@ window.STUDY_DATA = {
     {
       id: "ch-1",
       num: 1,
-      title: "Chương 1: Các khái niệm cơ bản trong Khoa học dữ liệu",
-      source: "1. Các khái niệm cơ bản...pdf & Giáo trình Ch.1",
+      title: "Chương 1: Tổng quan Khoa học dữ liệu & Tư duy phân tích trong Kinh doanh",
+      source: "Review KHDL_Python.docx — Chương 1",
       bullets: [
         {
           cram: true,
-          text: "<strong>3 trụ cột KHDL:</strong> Giao thoa giữa <em>Toán học &amp; Thống kê</em>, <em>Khoa học máy tính</em> và <em>Kiến thức chuyên môn (Domain Knowledge)</em> để khai thác giá trị ra quyết định."
+          text: "<strong>3 trụ cột Khoa học dữ liệu:</strong> Kết hợp <em>Toán học &amp; Thống kê</em>, <em>Khoa học máy tính</em> và <em>Kiến thức chuyên môn (Domain knowledge)</em>. (<em>Quản lý nhân sự</em> không thuộc 3 trụ cột này)."
         },
         {
           cram: true,
-          text: "<strong>Chu trình KHDL 7 bước:</strong> (1) Xác định bài toán → (2) Thu thập → (3) Khai phá → (4) Xử lý dữ liệu (~70–80% thời gian) → (5) Xây dựng mô hình → (6) Đánh giá → (7) Triển khai &amp; giám sát."
+          text: "<strong>Tư duy dữ liệu &amp; Đặc thù Kinh doanh:</strong> Dữ liệu thô chỉ tạo lợi thế khi khai thác bằng tư duy phân tích (tránh cảm tính/thiên kiến). Mô hình kinh tế cần <strong>tính khả giải (interpretability)</strong> và minh bạch, tránh lạm dụng hộp đen thuần túy."
         },
         {
           cram: true,
-          text: "<strong>Đặc thù trong Kinh tế &amp; Kinh doanh:</strong> Dữ liệu phản ánh hành vi con người (chủ quan, bất cân xứng thông tin), nên ưu tiên <strong>khả năng giải thích (interpretability)</strong> và minh bạch hơn mô hình hộp đen thuần túy."
-        },
-        {
-          cram: false,
-          text: "<strong>Phân loại theo cấu trúc:</strong> Có cấu trúc (bảng SQL, Excel, CSV), Bán cấu trúc (JSON, XML, Email — có thẻ phân cấp nhưng không cố định lược đồ), Phi cấu trúc (ảnh, video, PDF, văn bản mạng xã hội — lưu ở NoSQL/Data Lake)."
+          text: "<strong>Chu trình KHDL 6 bước:</strong> (1) Xác định bài toán → (2) Thu thập (CSDL, API, Web scraping, IoT; chú ý pháp lý/riêng tư) → (3) Xử lý &amp; Làm sạch (chiếm phần lớn thời gian) → (4) Khai phá EDA → (5) Xây dựng &amp; Đánh giá mô hình → (6) Triển khai &amp; Giám sát."
         },
         {
           cram: true,
-          text: "<strong>ETL vs ELT:</strong> <code>ETL</code> (Extract–Transform–Load) biến đổi/làm sạch <em>trước khi</em> nạp vào kho; <code>ELT</code> nạp dữ liệu thô thẳng vào kho hiện đại (BigQuery, Redshift, Snowflake) rồi biến đổi <em>sau</em>."
+          text: "<strong>3 vị trí nghề nghiệp:</strong> <code>Data Engineer</code> (hạ tầng, ETL/ELT, Data Warehouse/Data Lake, SQL, Python); <code>Data Analyst</code> (EDA, thống kê mô tả, trực quan hóa — nhánh Business/Product/Marketing/Financial/Operations); <code>Data Scientist</code> (toàn chu trình, ML dự đoán, Data Storytelling)."
         },
         {
           cram: false,
-          text: "<strong>Batch vs Streaming &amp; CDC:</strong> <code>Batch</code> xử lý theo lô định kỳ; <code>Streaming</code> xử lý gần thời gian thực (Kafka, Spark Streaming). <code>CDC (Change Data Capture)</code> chỉ cập nhật thay đổi thêm/sửa/xóa qua cơ chế <em>Push</em> hoặc <em>Pull</em>."
-        },
-        {
-          cram: false,
-          text: "<strong>Vai trò nghề nghiệp:</strong> <code>Data Engineer</code> (hạ tầng, pipeline), <code>Data Analyst</code> (khai phá, dashboard, storytelling), <code>Data Scientist</code> (mô hình dự báo), <code>ML/MLOps Engineer</code> (triển khai &amp; vận hành)."
+          text: "<strong>Phân loại dữ liệu &amp; Định dạng:</strong> <em>Structured</em> (SQL, Excel, CSV dấu <code>','</code>, TSV dấu <code>'\\t'</code>); <em>Semi-structured</em> (JSON cặp key-value với khóa chuỗi &amp; <code>null</code> ↔ <code>None</code>, XML thẻ phân cấp); <em>Unstructured</em> (PNG, MP3, video, văn bản tự do, PDF)."
         }
       ],
-      textbookNote: "Giáo trình Ch.1 nhấn mạnh 3 nhánh chuyên sâu: Kỹ thuật dữ liệu (Data Engineering), Phân tích dữ liệu (Data Analytics) và Học máy (Machine Learning: Có giám sát, Không giám sát, Tăng cường)."
+      textbookNote: "Mục tiêu tối hậu của phân tích dữ liệu trong Kinh tế – Kinh doanh là ra quyết định dựa trên bằng chứng, tối ưu hóa hiệu quả kinh tế và nâng cao năng suất."
     },
     {
       id: "ch-2",
       num: 2,
-      title: "Chương 2: Quy trình và công cụ trong Phân tích dữ liệu",
-      source: "2. Quy trình và công cụ...pdf & Giáo trình Ch.1.3",
+      title: "Chương 2: Lập trình Python cơ bản & Cấu trúc dữ liệu",
+      source: "Review KHDL_Python.docx — Chương 2",
       bullets: [
         {
           cram: true,
-          text: "<strong>Chu trình Phân tích dữ liệu 4 bước:</strong> (1) Xác định dữ liệu cần phân tích → (2) Chuẩn bị và xử lý → (3) Phân tích dữ liệu → (4) Truyền đạt kết quả."
+          text: "<strong>Biến, Ép kiểu &amp; Giá trị Falsy:</strong> Tên biến bắt đầu bằng chữ cái hoặc <code>_</code>. <code>int(5.99) → 5</code> (cắt phần thập phân); <code>float('hello')</code> gây <code>ValueError</code>. Giá trị Falsy: <code>0, 0.0, False, None, '', [], (), {}, set()</code>."
         },
         {
           cram: true,
-          text: "<strong>4 cấp độ phân tích (tăng dần giá trị):</strong> <em>Mô tả (Descriptive)</em>: Chuyện gì đã xảy ra? → <em>Chẩn đoán (Diagnostic)</em>: Tại sao? (t-test, ANOVA, Pearson, hồi quy) → <em>Dự báo (Predictive)</em>: Sẽ xảy ra gì? → <em>Định hướng hành động (Prescriptive)</em>: Nên làm gì? (tối ưu hóa toán học, kịch bản)."
+          text: "<strong>Toán tử &amp; So sánh bẫy:</strong> <code>/</code> luôn trả về <code>float</code> (<code>10 / 2 → 5.0</code>); <code>//</code> chia nguyên làm tròn xuống; <code>%</code> chia dư; <code>**</code> lũy thừa. <code>2 == 2.0</code> là <code>True</code> (giá trị), nhưng <code>2 is 2.0</code> là <code>False</code> (định danh bộ nhớ)."
         },
         {
           cram: true,
-          text: "<strong>5 tiêu chí chất lượng &amp; kiểm định dữ liệu:</strong> <code>Completeness</code> (đầy đủ), <code>Accuracy</code> (chính xác), <code>Consistency</code> (nhất quán), <code>Uniqueness</code> (duy nhất), <code>Timeliness</code> (kịp thời)."
+          text: "<strong>4 cấu trúc tích hợp:</strong> <code>List</code> <code>[]</code> (mutable, <code>b = a</code> chỉ tham chiếu, dùng <code>a.copy()</code>); <code>Tuple</code> <code>()</code> (immutable, nhưng <code>list</code> bên trong vẫn sửa được); <code>Set</code> <code>{}</code>/<code>set()</code> (không thứ tự, duy nhất, không index); <code>Dict</code> <code>{}</code> (key bất biến, <code>d.get('k', 0)</code> tránh <code>KeyError</code>, <code>.items()</code>)."
         },
         {
           cram: false,
-          text: "<strong>Nguồn dữ liệu &amp; Quản trị:</strong> Sơ cấp (ERP, CRM, POS, khảo sát), Thứ cấp (GSO, World Bank, IMF), Bên thứ ba. Quản trị dữ liệu gồm tuân thủ pháp lý (GDPR), bảo mật và quyền riêng tư."
+          text: "<strong>Vòng lặp &amp; Điều khiển:</strong> Toán tử tam phân <code>a if cond else b</code>; <code>enumerate()</code> lấy index + giá trị; <code>zip()</code> dừng theo dãy ngắn nhất; <code>break</code>/<code>continue</code>; nhánh <code>else</code> sau vòng lặp chạy khi kết thúc bình thường (không gặp <code>break</code>)."
+        },
+        {
+          cram: true,
+          text: "<strong>Hàm &amp; Phạm vi LEGB:</strong> Thiếu <code>return</code> trả <code>None</code>. Thứ tự tham số: Bắt buộc → Mặc định → <code>*args</code> (tuple) → <code>**kwargs</code> (dict). Hàm <code>lambda</code> viết trên 1 dòng. Tìm biến theo <strong>LEGB</strong>: Local → Enclosing → Global → Built-in."
         },
         {
           cram: false,
-          text: "<strong>Công cụ xử lý &amp; kiểm định trong bài:</strong> <code>groupby().agg(Tên='hàm')</code> tổng hợp theo nhóm; <code>scipy.stats.ttest_ind(g1, g2, equal_var=False)</code> thực hiện Welch's t-test khi phương sai hai nhóm khác nhau; <code>pearsonr(x, y)</code> trả về <code>(r, p_value)</code>."
-        },
-        {
-          cram: false,
-          text: "<strong>Data Storytelling:</strong> Truyền đạt kết quả phải xác định đúng đối tượng, cấu trúc top-down/bottom-up, minh bạch giả định và đảm bảo 3 yếu tố: thẩm mỹ, truyền đạt và chính xác."
+          text: "<strong>Chuỗi, Comprehension &amp; Đọc tệp:</strong> Phương thức chuỗi (<code>strip</code>, <code>split</code>, <code>join</code>, <code>find</code>...) luôn trả chuỗi mới; f-string <code>{var:.2f}</code>. List comprehension <code>[x**2 for x in nums if x%2==0]</code> vs Generator <code>(x*x for x in range(10))</code> tiết kiệm RAM. Đọc tệp an toàn với <code>with open(...) as f:</code>."
         }
-      ],
-      textbookNote: "Quy trình xử lý dữ liệu gồm 4 bước: Khai phá → Biến đổi (JOIN/UNION/PIVOT/MELT, chuẩn hóa, làm sạch, làm giàu) → Kiểm định → Công bố (kèm metadata và nhật ký xử lý)."
+      ]
     },
     {
       id: "ch-3",
       num: 3,
-      title: "Chương 3: Tổng quan về xây dựng mô hình trên dữ liệu",
-      source: "3. Tổng quan về xây dựng mô hình...pdf & Giáo trình Ch.1.4",
+      title: "Chương 3: Tính toán số học với thư viện NumPy",
+      source: "Review KHDL_Python.docx — Chương 3",
       bullets: [
         {
           cram: true,
-          text: "<strong>Mô hình tổng quát:</strong> <code>Y = f(X) + ε</code> với <code>E(ε) = 0</code>, <code>V(ε) = σ²</code>. Học máy ước lượng trực tiếp <code>f(X)</code> từ dữ liệu thay cho hệ quy tắc thủ công <code>if-else</code>."
+          text: "<strong>ndarray &amp; Khởi tạo:</strong> Đồng nhất kiểu dữ liệu (<code>.dtype</code>), thuộc tính <code>.ndim</code>, <code>.shape</code>, <code>.size</code>, đổi kiểu bằng <code>.astype('float64')</code>. Hàm tạo: <code>zeros</code>, <code>ones</code>, <code>empty</code>, <code>full</code>, <code>eye</code>/<code>identity</code>, <code>arange</code> (bỏ <code>stop</code>) vs <code>linspace</code> (gồm cả điểm cuối), <code>random.rand/randn/randint/choice</code>."
         },
         {
           cram: true,
-          text: "<strong>Chia Train/Test &amp; Overfitting:</strong> Không bao giờ đánh giá trên chính dữ liệu huấn luyện. Dùng <code>train_test_split(..., random_state=...)</code> trộn ngẫu nhiên vì dữ liệu gốc có thể đang xếp theo nhãn (như bộ Iris)."
-        },
-        {
-          cram: true,
-          text: "<strong>Scikit-learn Estimator API:</strong> Đầu vào <code>X</code> bắt buộc là mảng 2D dạng <code>(n_samples, n_features)</code>. Chuẩn 3 phương thức: <code>.fit(X, y)</code>, <code>.predict(X)</code>, <code>.score(X_test, y_test)</code> (và <code>.predict_proba(X)</code> cho xác suất)."
+          text: "<strong>Slicing (View) vs Fancy/Boolean (Copy):</strong> Truy cập 2D <code>arr[i, j]</code>, cột <code>arr[:, i]</code>, đảo ngược <code>arr[::-1]</code>. Slicing NumPy trả về <strong>View</strong> (sửa lát cắt làm đổi mảng gốc; dùng <code>.copy()</code> để tách). Boolean <code>arr[arr &gt; 5]</code>, đếm <code>(arr &gt; 5).sum()</code>, <code>np.where</code>, <code>np.isin</code>, Fancy <code>arr[[0, 2, 4]]</code>."
         },
         {
           cram: false,
-          text: "<strong>Đồng bộ đặc trưng Train/Test &amp; Ma trận thưa:</strong> Dùng <code>pd.get_dummies(df, drop_first=True)</code> rồi <code>align(join='left', axis=1)</code> để tập Test khớp cột tập Train. Dữ liệu nhiều số 0 lưu bằng <code>scipy.sparse.csr_matrix</code>."
+          text: "<strong>Biến đổi, Ghép &amp; Lặp mảng:</strong> <code>reshape(-1, 4)</code> (<code>-1</code> tự tính), <code>.T</code>, <code>flatten()</code>/<code>ravel()</code>. Ghép: <code>vstack</code> (dọc), <code>hstack</code> (ngang), <code>concatenate(..., axis=...)</code>; tách: <code>hsplit</code>/<code>vsplit</code>. <code>np.repeat(arr, 3)</code> (<code>[1,1,1,2,2,2]</code>) khác <code>np.tile(arr, 3)</code> (<code>[1,2,1,2,1,2]</code>)."
         },
         {
           cram: true,
-          text: "<strong>Đánh đổi Dự báo vs Giải thích:</strong> Mô hình tham số (Linear/Logistic Regression) dễ giải thích hệ số; mô hình phi tham số / ensemble (Random Forest) dự báo mạnh hơn nhưng khó diễn giải trực tiếp."
-        },
-        {
-          cram: false,
-          text: "<strong>Xử lý mất cân bằng lớp:</strong> Không chỉ dựa vào Accuracy; dùng <code>class_weight='balanced'</code>, Confusion Matrix (<code>TP, TN, FP [Loại I], FN [Loại II]</code>), Precision, Recall và F1-score."
+          text: "<strong>Vector hóa, Broadcasting &amp; Trục (axis):</strong> <code>*, +, -, /</code> tính từng phần tử (element-wise); nhân ma trận dùng <code>@</code> hoặc <code>np.dot</code>. <code>axis=0</code> tính dọc theo cột; <code>axis=1</code> tính ngang theo hàng. Có <code>NaN</code> thì <code>np.sum()</code> trả <code>nan</code> — phải dùng <code>np.nansum()</code>, <code>np.nanmean()</code>."
         }
       ],
-      textbookNote: "Khi làm sạch chuỗi số có dấu chấm phân cách hàng nghìn bằng pandas, phải truyền <code>.str.replace('.', '', regex=False)</code> để dấu chấm không bị hiểu là ký tự đại diện mọi ký tự."
+      textbookNote: "Thống kê hay hỏi: <code>argmin</code>/<code>argmax</code> trả về chỉ số (không phải giá trị), <code>cumsum()</code> tổng tích lũy, <code>np.trace()</code> tổng đường chéo chính, <code>np.unique()</code> lọc trùng."
     },
     {
       id: "ch-4",
       num: 4,
-      title: "Chương 4: Python cơ bản",
-      source: "4. Python cơ bản...pdf & Giáo trình Ch.2",
+      title: "Chương 4: Thao tác dữ liệu cốt lõi với Pandas",
+      source: "Review KHDL_Python.docx — Chương 4",
       bullets: [
         {
           cram: true,
-          text: "<strong>Khả biến (Mutable) vs Bất biến (Immutable):</strong> <code>list</code>, <code>dict</code>, <code>set</code> là <strong>mutable</strong> (sửa tại chỗ được, truyền vào hàm dễ gây <em>side effect</em>). <code>str</code>, <code>tuple</code>, <code>int</code>, <code>float</code> là <strong>immutable</strong> (sửa phần tử gây <code>TypeError</code>)."
+          text: "<strong>Series, DataFrame &amp; Index:</strong> Index là <strong>bất biến</strong> (gán <code>index[1] = 'd'</code> gây <code>TypeError</code>) nhưng có thể trùng nhãn (<code>.is_unique</code>). Hỗ trợ tập hợp <code>union</code>, <code>intersection</code>, <code>difference</code>, <code>isin</code>. Cộng 2 bảng tự căn chỉnh nhãn và điền <code>NaN</code>; dùng <code>df1.add(df2, fill_value=0)</code> để tránh."
         },
         {
           cram: true,
-          text: "<strong>Indexing &amp; Slicing:</strong> Chỉ số bắt đầu từ <code>0</code>, chỉ số âm đếm từ cuối (<code>-1</code>). Cắt lát <code>seq[start:stop]</code> <strong>lấy <code>start</code>, bỏ <code>stop</code></strong>. <code>set</code> không có thứ tự nên không hỗ trợ indexing."
+          text: "<strong>loc vs iloc vs at/iat:</strong> <code>.loc</code> theo <strong>nhãn</strong> và <strong>bao gồm cả điểm cuối</strong> (<code>'b':'d'</code> lấy cả <code>'d'</code>); <code>.iloc</code> theo <strong>vị trí nguyên</strong> và <strong>bỏ điểm cuối</strong> (<code>df.iloc[[0]]</code> → DataFrame, <code>df.iloc[0]</code> → Series). <code>.at</code>/<code>.iat</code> lấy 1 ô nhanh hơn nhiều. Tránh gán chuỗi <code>df['a'][0] = 10</code> (<code>SettingWithCopyWarning</code>)."
+        },
+        {
+          cram: false,
+          text: "<strong>Lọc &amp; Áp dụng hàm:</strong> <code>df[df['A'].isin([...])]</code>, <code>between()</code>, <code>df.query('A &gt; B')</code>. <code>df.apply(func, axis=0|1)</code> trên cột/hàng; <code>applymap</code>/<code>map</code> từng ô; <code>s.map()</code> thay giá trị Series; <code>replace()</code>; <code>transform()</code> giữ nguyên kích thước; <code>pipe()</code> nối chuỗi hàm."
         },
         {
           cram: true,
-          text: "<strong>Toán tử chia &amp; So sánh:</strong> Phép <code>/</code> <strong>luôn trả về <code>float</code></strong> (vd <code>6 / 3 == 2.0</code>), <code>//</code> chia lấy phần nguyên (làm tròn xuống). <code>==</code> so sánh giá trị, <code>is</code> so sánh cùng đối tượng trong bộ nhớ."
-        },
-        {
-          cram: false,
-          text: "<strong>Truthiness &amp; Khởi tạo rỗng:</strong> Giá trị sai khi ép bool gồm <code>None</code>, <code>False</code>, <code>0</code>, <code>0.0</code> và cấu trúc rỗng <code>''</code>, <code>()</code>, <code>[]</code>, <code>{}</code>, <code>set()</code>. Lưu ý: <code>{}</code> tạo <strong>dict rỗng</strong>, phải dùng <code>set()</code> để tạo tập hợp rỗng."
-        },
-        {
-          cram: false,
-          text: "<strong>Dictionary &amp; Vòng lặp:</strong> Key của <code>dict</code> phải là kiểu bất biến (<code>tuple</code> được, <code>list</code> báo lỗi). Dùng <code>zip()</code> ghép cặp, <code>enumerate()</code> lấy chỉ số, List/Dict comprehension <code>[x*2 for x in a if x&gt;0]</code>."
-        },
-        {
-          cram: false,
-          text: "<strong>Hàm &amp; Tham số:</strong> Tham số tùy chọn (có giá trị mặc định) phải đứng <strong>sau</strong> tham số bắt buộc. Hàm không có <code>return</code> trả về <code>None</code>. Hỗ trợ <code>*args</code> (tuple), <code>**kwargs</code> (dict) và <code>lambda</code>."
+          text: "<strong>Sắp xếp, Xếp hạng &amp; Thống kê:</strong> <code>sort_index()</code>, <code>sort_values(by=..., ascending=False, na_position='first')</code>; <code>rank(method='first')</code> (mặc định <code>'average'</code>). Hàm <code>sum/mean/idxmin/idxmax</code> mặc định bỏ qua <code>NaN</code> (<code>skipna=True</code>). <code>describe()</code>, <code>corr()</code>, <code>cov()</code>, <code>value_counts()</code>, <code>pd.crosstab()</code>, <code>rolling(w).mean()</code>, <code>shift()</code>."
         }
-      ],
-      textbookNote: "Giáo trình Ch.2: Python là ngôn ngữ thông dịch, kiểu động (dynamic typing), dùng thụt lề (4 dấu cách) để phân tách khối lệnh."
+      ]
     },
     {
       id: "ch-5",
       num: 5,
-      title: "Chương 5: Kiến thức cơ bản về NumPy",
-      source: "5. Kiến thức cơ bản về NumPy...pdf & Giáo trình Ch.4.1",
+      title: "Chương 5: Nhập/Xuất dữ liệu & Tiền xử lý (Làm sạch & Biến đổi)",
+      source: "Review KHDL_Python.docx — Chương 5",
       bullets: [
         {
           cram: true,
-          text: "<strong><code>ndarray</code> &amp; Vectorization:</strong> Mảng N chiều bắt buộc <strong>cùng một kiểu dữ liệu (<code>dtype</code>)</strong>. Phép toán thực hiện đồng loạt không cần vòng lặp <code>for</code>, nhanh hơn Python list hàng chục lần."
-        },
-        {
-          cram: true,
-          text: "<strong>View vs Copy (Bẫy kinh điển):</strong> <strong>Slicing</strong> (<code>arr[5:8]</code>, <code>.T</code>, <code>.transpose()</code>) trả về <strong>View</strong> dùng chung bộ nhớ (sửa view làm đổi mảng gốc). <strong>Boolean indexing</strong>, <strong>Fancy indexing</strong> và <code>.astype()</code> luôn trả về <strong>Copy</strong>."
-        },
-        {
-          cram: true,
-          text: "<strong>Toán tử Boolean &amp; Broadcasting:</strong> Trên mảng NumPy bắt buộc dùng <code>&amp;</code>, <code>|</code>, <code>~</code> kèm dấu ngoặc cho từng điều kiện (không dùng <code>and</code>, <code>or</code>). Phép toán giữa mảng với vô hướng hoặc hai mảng tương thích kích thước dùng cơ chế <em>Broadcasting</em>."
+          text: "<strong>Đọc/Ghi đa nguồn (I/O):</strong> <code>read_csv</code> (<code>','</code>), <code>read_table</code> (<code>'\\t'</code>), <code>read_fwf</code>; tham số <code>header=None</code>, <code>names</code>, <code>index_col</code>, <code>skiprows</code>, <code>comment</code>, <code>sep='\\s+'</code>, <code>thousands=','</code>, <code>parse_dates</code>, <code>chunksize</code> (trả <code>TextFileReader</code>). Xuất: <code>to_csv(..., index=False)</code>."
         },
         {
           cram: false,
-          text: "<strong>Tạo mảng &amp; Chú ý <code>empty</code>:</strong> <code>np.array</code> mặc định sao chép; <code>np.asarray</code> không sao chép nếu đã là <code>ndarray</code> cùng <code>dtype</code>; <code>np.empty</code> cấp phát bộ nhớ chưa khởi tạo (chứa giá trị rác)."
+          text: "<strong>Excel, Web, SQL &amp; Nhị phân:</strong> <code>pd.ExcelFile().parse()</code> nhanh hơn đọc lặp <code>read_excel()</code>; <code>ExcelWriter</code> ghi nhiều sheet. <code>json.loads/dumps</code>; <code>pd.read_html()</code> trả list DataFrame; <code>requests</code> + <code>BeautifulSoup</code>; <code>SQLAlchemy</code> / <code>sqlite3</code> (<code>con.commit()</code>, <code>con.close()</code>). Nhị phân nhanh: Parquet, Feather, HDF5, Pickle."
         },
         {
           cram: true,
-          text: "<strong>Hàm &amp; Đại số tuyến tính:</strong> <code>np.where(cond, x, y)</code> thay <code>if-else</code> vector hóa. Nhân ma trận dùng <code>A @ B</code> hoặc <code>np.dot(A, B)</code> (toán tử <code>*</code> trên mảng 2D là nhân từng phần tử). <code>arr.sort()</code> sửa tại chỗ, <code>np.sort(arr)</code> trả bản sao."
+          text: "<strong>Dữ liệu thiếu (Missing) &amp; Trùng lặp:</strong> 3 cơ chế: <strong>MCAR</strong> (ngẫu nhiên hoàn toàn), <strong>MAR</strong> (phụ thuộc biến quan sát khác), <strong>MNAR</strong> (không ngẫu nhiên). Kiểm tra <code>.isna()</code>/<code>.isnull()</code>. Xử lý: <code>dropna(how='any'|'all', thresh=...)</code> (&lt;5%), <code>fillna()</code> (mean/median/mode/<code>ffill</code>/<code>bfill</code>), <code>interpolate()</code>, KNN/RandomForest Imputation. Trùng lặp: <code>duplicated(keep='first'|'last'|False)</code> &amp; <code>drop_duplicates()</code>."
         },
         {
-          cram: false,
-          text: "<strong>Thống kê theo trục &amp; Tập hợp:</strong> <code>axis=0</code> tính dọc theo cột (qua các hàng), <code>axis=1</code> tính ngang theo hàng (qua các cột). Sinh số ngẫu nhiên nên dùng <code>np.random.default_rng(seed=...)</code>."
+          cram: true,
+          text: "<strong>Scaling, Chuỗi (.str) &amp; Mã hóa:</strong> <code>MinMaxScaler</code> [0,1] (nhạy outliers), <code>StandardScaler</code> (Mean=0, Std=1), <code>RobustScaler</code> dùng Median/IQR (ưu tiên khi nhiều outliers). Regex qua <code>.str</code>: <code>\\d+</code>, <code>\\D</code>, <code>[A-Za-z]+</code>, <code>^...$</code>. Encoding: <strong>Nominal</strong> dùng One-Hot (<code>pd.get_dummies(..., drop_first=True)</code> tránh đa cộng tuyến); <strong>Ordinal</strong> giữ đúng thứ tự; kiểu <code>category</code> tiết kiệm RAM."
         }
-      ],
-      textbookNote: "Fancy indexing với 2 mảng chỉ số (vd <code>arr[[1,5], [0,3]]</code>) trả về mảng 1 chiều gồm các cặp tọa độ; muốn lấy khối hình chữ nhật phải dùng <code>np.ix_</code>."
+      ]
     },
     {
       id: "ch-6",
       num: 6,
-      title: "Chương 6: Giới thiệu về pandas",
-      source: "6. Giới thiệu về pandas...pdf & Giáo trình Ch.4.2–4.3",
+      title: "Chương 6: Chỉ số phân cấp, Gộp bảng & Tái cấu trúc dữ liệu",
+      source: "Review KHDL_Python.docx — Chương 6",
       bullets: [
         {
           cram: true,
-          text: "<strong><code>Series</code> vs <code>DataFrame</code>:</strong> <code>Series</code> là mảng 1D có nhãn chỉ số; <code>DataFrame</code> là bảng 2D trong đó <strong>mỗi cột có thể mang <code>dtype</code> khác nhau</strong> (khác NumPy đồng nhất)."
+          text: "<strong>Chỉ số phân cấp (MultiIndex):</strong> Tạo bằng <code>set_index(['c1', 'c2'], drop=False)</code> hoặc <code>MultiIndex.from_tuples()</code>. Truy xuất: <code>df.loc['VPB']</code>, <code>df.loc[('VPB', '2025-08-14')]</code>, cấp trong dùng <code>.xs(..., level=...)</code> hoặc <code>pd.IndexSlice</code>. Nên <code>sort_index(level=...)</code> trước khi cắt lát; <code>swaplevel()</code> đảo cấp; <code>reset_index()</code> đưa về cột."
         },
         {
           cram: true,
-          text: "<strong><code>loc</code> vs <code>iloc</code> &amp; Bẫy cắt lát nhãn:</strong> <code>loc</code> chọn theo <strong>nhãn</strong>, <code>iloc</code> chọn theo <strong>vị trí số nguyên</strong>. Đặc biệt: cắt lát Series theo nhãn (<code>obj['b':'c']</code>) <strong>bao gồm cả điểm cuối <code>'c'</code></strong>, ngược với cắt lát số nguyên."
+          text: "<strong>Kết nối bảng (pd.merge):</strong> Giống SQL JOIN qua <code>on</code> / <code>left_on</code> / <code>right_on</code> / <code>left_index=True</code>; <code>how</code> gồm <code>'inner'</code> (giao), <code>'outer'</code> (hợp), <code>'left'</code>, <code>'right'</code>. Hỗ trợ <code>suffixes</code>, <code>indicator=True</code>, <code>validate='one_to_one'</code>. <strong>Bẫy:</strong> hai hàng có khóa <code>NaN</code> không bao giờ khớp nhau. Điền khuyết từ bảng khác: <code>df1.combine_first(df2)</code>."
+        },
+        {
+          cram: false,
+          text: "<strong>Ghép nối theo trục (pd.concat):</strong> <code>axis=0</code> nối dọc (xếp hàng), <code>axis=1</code> nối ngang (ghép cột, mặc định <code>join='outer'</code>, đặt <code>join='inner'</code> để lấy giao). Dùng <code>ignore_index=True</code> đánh lại chỉ số hoặc <code>keys=[...]</code> tạo MultiIndex."
         },
         {
           cram: true,
-          text: "<strong>Tự động căn chỉnh chỉ số (Index Alignment):</strong> Phép cộng/trừ giữa 2 Series hoặc 2 DataFrame lấy <strong>hợp (union)</strong> các nhãn và chèn <code>NaN</code> tại nhãn không khớp (khắc phục bằng <code>.add(other, fill_value=0)</code>)."
-        },
-        {
-          cram: false,
-          text: "<strong>Broadcasting DataFrame – Series:</strong> Mặc định phép toán khớp <code>index</code> của Series với <strong><code>columns</code></strong> của DataFrame và lan truyền xuống các hàng. Muốn khớp theo hàng để trừ ngang qua các cột phải dùng <code>df.sub(s, axis='index')</code>."
-        },
-        {
-          cram: false,
-          text: "<strong><code>pd.Index</code> &amp; <code>reindex</code> / <code>apply</code>:</strong> <code>Index</code> bất biến nhưng <strong>cho phép chứa nhãn trùng lặp</strong> (chọn nhãn trùng trả về tất cả dòng khớp). <code>apply(f)</code> mặc định chạy theo từng cột (<code>axis=0</code>)."
-        },
-        {
-          cram: false,
-          text: "<strong>Sắp xếp &amp; Thống kê mô tả:</strong> Các hàm <code>sum</code>, <code>mean</code>, <code>describe</code>, <code>cov</code>, <code>corr</code> mặc định bỏ qua <code>NaN</code> (<code>skipna=True</code>). <code>sort_values</code> đặt <code>NaN</code> ở cuối (đổi lên đầu bằng <code>na_position='first'</code>); <code>idxmax()</code> trả về tên nhãn, <code>rank()</code> mặc định <code>method='average'</code>."
+          text: "<strong>Tái cấu trúc (Wide ↔ Long):</strong> <code>df.melt(id_vars=..., value_vars=...)</code> chuyển Wide → Long (tidy data). <code>df.pivot(index, columns, values)</code> chuyển Long → Wide (báo lỗi nếu cặp trùng lặp); dùng <code>df.pivot_table(..., aggfunc='mean')</code> khi có trùng. Trên MultiIndex: <code>stack()</code> nén cột xuống hàng; <code>unstack()</code> xoay hàng lên cột."
         }
-      ],
-      textbookNote: "Truy xuất cột <code>df['col']</code> trả về view tham chiếu trực tiếp đến DataFrame; nếu muốn tách riêng không ảnh hưởng bảng gốc cần gọi <code>.copy()</code>."
+      ]
     },
     {
       id: "ch-7",
       num: 7,
-      title: "Chương 7: Nhập và lưu trữ dữ liệu",
-      source: "7. Nhập và lưu trữ dữ liệu...pdf & Giáo trình Ch.6–7",
+      title: "Chương 7: Trực quan hóa dữ liệu với Matplotlib & Seaborn",
+      source: "Review KHDL_Python.docx — Chương 7",
       bullets: [
         {
           cram: true,
-          text: "<strong><code>pd.read_csv</code> &amp; tham số hay thi:</strong> Mặc định dòng 0 là tên cột (<code>header=0</code>); file không có tiêu đề dùng <code>header=None</code> hoặc truyền <code>names=[...]</code>. Chọn cột chỉ số bằng <code>index_col</code>; tách khoảng trắng bất kỳ bằng regex <code>sep='\\s+'</code>."
+          text: "<strong>Mục đích &amp; Nguyên tắc Wilke:</strong> <em>Exploration</em> (tìm xu hướng/ngoại lệ) vs <em>Explanation</em> (truyền đạt rõ ràng). Tránh tuyệt đối: cắt trục tung ≠ 0 trên Bar chart, hiệu ứng 3D gây méo tỷ lệ, quá nhiều màu, legend rời rạc khi gắn nhãn trực tiếp (annotation) được."
         },
         {
           cram: true,
-          text: "<strong>Xử lý NA khi đọc file:</strong> Pandas tự chuyển <code>NA</code>, <code>NaN</code>, <code>NULL</code>, ô trống thành <code>NaN</code>. Dùng <code>na_values=...</code> để bổ sung giá trị coi là thiếu; đặt <code>keep_default_na=False</code> nếu muốn tắt danh sách mặc định."
+          text: "<strong>3 bảng màu (Color Palette):</strong> Phân loại không thứ tự → <strong>Qualitative</strong>; Dữ liệu liên tục → <strong>Sequential</strong>; Hai cực âm/dương có điểm trung tâm → <strong>Diverging</strong>. In ấn đen trắng dùng <code>Greys_r</code> hoặc <code>plt.style.use('grayscale')</code>."
         },
         {
           cram: true,
-          text: "<strong>Đọc file dung lượng lớn:</strong> Dùng <code>nrows=N</code> đọc N dòng đầu, hoặc <code>chunksize=1000</code> trả về <code>TextFileReader</code> để duyệt từng khối (kết hợp <code>.add(..., fill_value=0)</code>) tránh tràn RAM. Ghi CSV gọn bằng <code>to_csv(..., index=False)</code>."
+          text: "<strong>Chọn biểu đồ theo mục đích:</strong> So sánh danh mục → <em>Bar chart / Dot plot</em> (khi nhiều mục); Phân bố 1 biến → <em>Histogram, KDE (làm mượt), Boxplot, Violin (= Box + KDE)</em>; 2 biến liên tục → <em>Scatter / Regplot</em> (thêm <code>hue</code>, <code>size</code>, <code>style</code>); Thời gian → <em>Line chart</em>; Thành phần/Ma trận → <em>Stacked bar 100%, Heatmap, Small multiples (facet)</em> (hạn chế Pie chart)."
         },
         {
           cram: false,
-          text: "<strong>JSON &amp; Web Scraping:</strong> <code>json.loads()</code> chuyển chuỗi JSON thành dict/list (<code>null</code> ↔ <code>None</code>), <code>json.dumps()</code> làm ngược lại. <code>pd.read_html(url)</code> trích mọi thẻ <code>&lt;table&gt;</code> thành list các DataFrame (dùng <code>lxml</code> / <code>BeautifulSoup4</code>)."
+          text: "<strong>Matplotlib &amp; Pandas Plot:</strong> <code>fig, axes = plt.subplots(2, 3, sharex=True, sharey=True)</code>; <code>plt.tight_layout()</code>; <code>fig.savefig('chart.png', dpi=400)</code> (hỗ trợ PDF, SVG, PNG, JPG); <code>%matplotlib inline</code>. Gọi trên Axes: <code>ax.plot()</code>, <code>ax.annotate()</code>, <code>ax.legend(loc='best')</code>. Pandas: <code>df.plot.bar(stacked=True)</code>, <code>s.value_counts().plot.bar()</code>."
         },
         {
-          cram: false,
-          text: "<strong>Excel, Web API &amp; SQL:</strong> Đọc nhiều sheet Excel nhanh hơn bằng <code>pd.ExcelFile(...).parse(sheet_name)</code>. Gọi API dùng <code>requests.get(url)</code> → <code>.raise_for_status()</code> → <code>.json()</code>. Kết nối SQL qua <code>sqlite3</code> hoặc <code>sqlalchemy.create_engine</code> + <code>pd.read_sql</code>."
-        },
-        {
-          cram: false,
-          text: "<strong>Định dạng nhị phân:</strong> HDF5, Feather, ORC, Parquet, Pickle giúp đọc/ghi nhanh hơn text và giữ nguyên kiểu dữ liệu."
+          cram: true,
+          text: "<strong>Seaborn &amp; Tương tác web:</strong> <code>sns.barplot()</code> tự tính trung bình + thanh khoảng tin cậy 95%; <code>sns.histplot(kde=True)</code>; <code>sns.regplot()</code>; <code>sns.pairplot(diag_kind='kde')</code>; <code>sns.catplot(kind='box'|'violin'|'bar', col=..., row=..., hue=...)</code>. Biểu đồ tương tác web thuộc về <em>Plotly, Bokeh, Altair</em>."
         }
-      ],
-      textbookNote: "Giáo trình Ch.6 bao gồm thêm đọc XML / RSS Feed bằng <code>requests.get</code> kết hợp <code>BeautifulSoup(res.content, 'xml')</code>."
-    },
-    {
-      id: "ch-8",
-      num: 8,
-      title: "Chương 8: Làm sạch và chuẩn bị dữ liệu",
-      source: "8. Làm sạch và chuẩn bị dữ liệu...pdf & Giáo trình Ch.8–9",
-      bullets: [
-        {
-          cram: true,
-          text: "<strong>3 cơ chế dữ liệu thiếu (Giáo trình Ch.8):</strong> <code>MCAR</code> (thiếu hoàn toàn ngẫu nhiên), <code>MAR</code> (thiếu phụ thuộc vào biến khác quan sát được), <code>MNAR</code> (thiếu phụ thuộc vào chính giá trị bị thiếu)."
-        },
-        {
-          cram: true,
-          text: "<strong>Chiến lược xử lý Missing Data:</strong> <code>dropna(axis, how='any'/'all', thresh)</code>, <code>fillna(value/dict/ffill/bfill)</code>. Theo Giáo trình: thiếu &lt;5% dùng Mean/Median; 5–20% có tương quan dùng <code>KNNImputer</code>; &gt;20% cân nhắc bỏ cột."
-        },
-        {
-          cram: true,
-          text: "<strong>Chuẩn hóa thang đo (Scaling):</strong> <code>MinMaxScaler</code> đưa về <code>[0, 1]</code> (rất nhạy outliers); <code>StandardScaler</code> (Z-score: mean=0, std=1); <code>RobustScaler</code> dùng <strong>Median và IQR</strong> nên bền vững trước outliers."
-        },
-        {
-          cram: true,
-          text: "<strong><code>pd.cut</code> vs <code>pd.qcut</code>:</strong> <code>pd.cut</code> chia khoảng theo độ rộng/biên cố định (số mẫu mỗi nhóm có thể lệch); <code>pd.qcut</code> chia theo phân vị để <strong>số lượng mẫu mỗi nhóm gần bằng nhau</strong>."
-        },
-        {
-          cram: false,
-          text: "<strong>Trùng lặp, Ánh xạ &amp; Outliers:</strong> <code>duplicated()</code>, <code>drop_duplicates(subset, keep='last')</code>; biến đổi qua <code>map()</code>, <code>replace()</code>, <code>rename()</code>. Phát hiện/chặn outliers trong bài giảng bằng lọc <code>data.abs() &gt; 3</code> và chặn <code>np.sign(data) * 3</code>."
-        },
-        {
-          cram: false,
-          text: "<strong>Mã hóa phân loại, Regex &amp; Categorical:</strong> <code>LabelEncoder</code> cho biến thứ bậc (ordinal); <code>OneHotEncoder</code> / <code>pd.get_dummies(drop_first=True)</code> cho biến định danh (nominal) tránh đa cộng tuyến. Regex <code>re.search</code> (tìm mọi nơi) vs <code>re.match</code> (chỉ đầu chuỗi). Kiểu <code>category</code> lưu bằng <code>codes</code> giúp giảm RAM và tăng tốc <code>groupby</code>."
-        }
-      ],
-      textbookNote: "Giáo trình Ch.8 giới thiệu công thức khoảng cách <code>nan_euclidean</code> trong <code>KNNImputer</code> và phương pháp Random Forest Imputation cho quan hệ phi tuyến phức tạp."
-    },
-    {
-      id: "ch-9",
-      num: 9,
-      title: "Chương 9: Sắp xếp và biến đổi dữ liệu",
-      source: "9. Sắp xếp và biến đổi dữ liệu...pdf & Giáo trình Ch.10–11",
-      bullets: [
-        {
-          cram: true,
-          text: "<strong>Chỉ số phân cấp (<code>MultiIndex</code>):</strong> Biểu diễn nhiều chiều trên 1 trục; hỗ trợ partial indexing (<code>data['b']</code>, <code>data.loc[:, 1]</code>), <code>swaplevel()</code>, <code>sort_index(level=0)</code> (sắp cấp ngoài cùng tăng hiệu suất). Chuyển cột ↔ index bằng <code>set_index()</code> và <code>reset_index()</code>."
-        },
-        {
-          cram: true,
-          text: "<strong><code>pd.merge</code> (SQL-style Join):</strong> Gộp theo cột khóa chung; tham số <code>how</code> gồm <code>'inner'</code> (mặc định, lấy giao), <code>'left'</code>, <code>'right'</code>, <code>'outer'</code> (lấy hợp, điền NA). Quan hệ nhiều–nhiều tạo tích Descartes. Khóa khác tên dùng <code>left_on</code>/<code>right_on</code>."
-        },
-        {
-          cram: true,
-          text: "<strong><code>pd.concat</code> vs <code>combine_first</code>:</strong> <code>concat</code> nối dọc (<code>axis='index'</code>, mặc định) hoặc ngang (<code>axis='columns'</code>), mặc định <code>join='outer'</code> (dùng <code>ignore_index=True</code> để đánh lại số <code>0..n-1</code>). <code>combine_first</code> bù giá trị <code>NaN</code> của bảng 1 bằng bảng 2."
-        },
-        {
-          cram: true,
-          text: "<strong><code>stack()</code> vs <code>unstack()</code>:</strong> <code>stack()</code> xoay nhãn cột xuống thành cấp chỉ số hàng (mặc định bỏ <code>NA</code>); <code>unstack()</code> xoay cấp chỉ số hàng lên thành cột (có thể sinh <code>NA</code>)."
-        },
-        {
-          cram: true,
-          text: "<strong>Wide ↔ Long (<code>pivot</code> &amp; <code>melt</code>):</strong> <code>df.pivot(index, columns, values)</code> chuyển Long → Wide (tương đương <code>set_index</code> + <code>unstack</code>). <code>pd.melt(df, id_vars=...)</code> gộp nhiều cột thành 2 cột <code>variable</code> và <code>value</code> (Wide → Long)."
-        }
-      ],
-      textbookNote: "Khi <code>merge</code> hai bảng có cột trùng tên không phải khóa, pandas tự thêm hậu tố <code>_x</code>, <code>_y</code> (tùy chỉnh qua <code>suffixes=('_left', '_right')</code>)."
-    },
-    {
-      id: "ch-10",
-      num: 10,
-      title: "Chương 10: Trực quan hóa dữ liệu",
-      source: "10. Trực quan hóa dữ liệu...pdf & Giáo trình Ch.12–13",
-      bullets: [
-        {
-          cram: true,
-          text: "<strong>Nguyên tắc thiết kế biểu đồ tốt (Claus O. Wilke — Giáo trình Ch.12):</strong> Tránh 3D không cần thiết (làm méo tỷ lệ); <strong>trục giá trị của biểu đồ cột (Bar chart) phải bắt đầu từ 0</strong>; ưu tiên vị trí/độ dài hơn góc/diện tích (hạn chế Pie chart)."
-        },
-        {
-          cram: true,
-          text: "<strong>Chọn biểu đồ đúng mục đích:</strong> <em>So sánh</em> (Bar/Barh); <em>Phân bố</em> (Histogram, KDE/Density, Boxplot, Violin); <em>Mối quan hệ</em> (Scatter, Line cho chuỗi thời gian); <em>Ma trận/Nhóm nhỏ</em> (Heatmap, FacetGrid/<code>catplot</code>)."
-        },
-        {
-          cram: true,
-          text: "<strong>Cấu trúc API <code>matplotlib</code>:</strong> Đối tượng <code>Figure</code> (khung hình tổng) chứa một hoặc nhiều <code>Axes</code> (<code>fig, ax = plt.subplots(...)</code>). Trong Jupyter, mọi lệnh vẽ cho cùng 1 biểu đồ phải nằm trong cùng 1 cell."
-        },
-        {
-          cram: false,
-          text: "<strong>Phân biệt màu sắc dữ liệu:</strong> Dữ liệu phân loại dùng bảng màu khác biệt (<em>qualitative</em>), liên tục dùng thang nhạt→đậm (<em>sequential</em>), hai cực dùng thang đối xứng (<em>diverging</em>), tránh gây khó khăn cho người mù màu."
-        },
-        {
-          cram: false,
-          text: "<strong>Tích hợp <code>pandas</code> &amp; <code>seaborn</code>:</strong> <code>df.plot(kind=...)</code> vẽ nhanh từ DataFrame; <code>seaborn.barplot()</code> mặc định vẽ giá trị trung bình kèm khoảng tin cậy 95%; <code>pairplot(diag_kind='kde')</code> vẽ ma trận phân tán và mật độ."
-        },
-        {
-          cram: false,
-          text: "<strong>Chuẩn hóa tỷ lệ trước khi vẽ cột chồng:</strong> Kết hợp <code>pd.crosstab</code> + chia tổng hàng <code>.div(..., axis='index')</code> + <code>.plot.bar(stacked=True)</code>."
-        }
-      ],
-      textbookNote: "Theo Giáo trình Ch.12, trên biểu đồ mật độ (KDE), trục tung biểu diễn <em>mật độ xác suất</em> chứ không phải tần số đếm tuyệt đối như Histogram."
-    },
-    {
-      id: "ch-11",
-      num: 11,
-      title: "Chương 11: Các mô hình học máy có giám sát",
-      source: "11. Các mô hình học máy có giám sát...pdf & Giáo trình Ch.14–15",
-      bullets: [
-        {
-          cram: true,
-          text: "<strong>Underfitting vs Overfitting:</strong> <em>Underfitting</em> (quá đơn giản, kém cả Train &amp; Test); <em>Overfitting</em> (học thuộc nhiễu, Train rất cao nhưng Test tụt mạnh). Luôn dùng <code>stratify=y</code> trong <code>train_test_split</code> cho bài toán phân loại."
-        },
-        {
-          cram: true,
-          text: "<strong>KNN (K-Nearest Neighbors):</strong> Mô hình phi tham số (<em>lazy learner</em>), dự đoán theo đa số/trung bình k láng giềng Euclid. <code>k</code> nhỏ → phức tạp, dễ overfit; <code>k</code> lớn → mượt, dễ underfit. Nhạy cảm mạnh với thang đo."
-        },
-        {
-          cram: true,
-          text: "<strong>Linear, Ridge (L2) &amp; Lasso (L1):</strong> OLS tối thiểu hóa MSE (không kiểm soát overfit). <code>Ridge</code> phạt <code>alpha * sum(w²)</code> thu nhỏ trọng số gần 0; <code>Lasso</code> phạt <code>alpha * sum(|w|)</code> có thể ép nhiều trọng số bằng <strong>0</strong> để tự chọn đặc trưng. <code>alpha</code> càng lớn → mô hình càng đơn giản."
-        },
-        {
-          cram: true,
-          text: "<strong>Logistic Regression:</strong> Dùng hàm <strong>Sigmoid</strong> (nghịch đảo Logit) ánh xạ tuyến tính thành xác suất, tối thiểu hóa Cross-Entropy. Tham số <code>C</code> <strong>nghịch đảo</strong> với <code>alpha</code>: <code>C</code> nhỏ → chính quy hóa mạnh (đơn giản); <code>C</code> lớn → linh hoạt."
-        },
-        {
-          cram: true,
-          text: "<strong>Decision Tree &amp; Random Forest:</strong> Cây phân tách tối ưu <strong>Gini</strong> / <strong>Entropy</strong> (phân loại) hoặc <strong>MSE</strong> / <strong>MAE</strong> (hồi quy); chống overfit bằng <em>pre-pruning</em> (<code>max_depth</code>, <code>min_samples_split</code>, <code>min_samples_leaf</code>). <code>Random Forest</code> dùng <strong>Bootstrapping</strong> + chọn ngẫu nhiên <code>max_features</code> đặc trưng tại mỗi nút để giảm phương sai."
-        },
-        {
-          cram: true,
-          text: "<strong>Chống Data Leakage (Giáo trình Ch.15.2.2):</strong> Chia Train/Test trước; chỉ gọi <code>scaler.fit_transform(X_train)</code> trên tập Train và <code>scaler.transform(X_test)</code> trên tập Test."
-        }
-      ],
-      textbookNote: "Giáo trình Ch.14.5 bổ sung đường cong <strong>ROC</strong> và chỉ số <strong>AUC</strong> (<code>AUC = 0.5</code> tương đương đoán ngẫu nhiên, càng gần 1 mô hình phân biệt lớp càng tốt) cùng thuật toán tối ưu <strong>Gradient Descent</strong> cho Logistic/Ridge/Lasso."
-    },
-    {
-      id: "ch-12",
-      num: 12,
-      title: "Chương 12: Các mô hình học máy không giám sát",
-      source: "12. Các mô hình học máy không giám sát...pdf",
-      bullets: [
-        {
-          cram: true,
-          text: "<strong>Bản chất:</strong> Học từ dữ liệu đầu vào <strong>không có nhãn (unlabeled)</strong> hay biến mục tiêu định sẵn, nhằm tự tìm cấu trúc ẩn và quy luật nội tại."
-        },
-        {
-          cram: true,
-          text: "<strong>2 mục tiêu chính:</strong> (1) <strong>Biến đổi dữ liệu</strong> (giảm chiều để tiết kiệm tính toán, giảm dư thừa/overfit, trực quan hóa 2D/3D; trích xuất chủ đề <em>Topic Modeling</em>); (2) <strong>Phân cụm (Clustering)</strong> gom các điểm tương đồng vào cùng nhóm."
-        },
-        {
-          cram: true,
-          text: "<strong>Nhóm thuật toán tiêu biểu:</strong> Phân cụm gồm <code>k-means</code>, phân cụm phân cấp (<code>hierarchical clustering</code>), <code>DBSCAN</code>; Giảm chiều gồm <code>PCA</code>, <code>t-SNE</code> và các phương pháp phi tuyến."
-        },
-        {
-          cram: true,
-          text: "<strong>Thách thức đánh giá:</strong> Khó đánh giá khách quan vì <strong>không có nhãn đúng ('đáp án')</strong> để đối chiếu; phải kiểm tra thủ công, dùng chỉ số nội tại hoặc thử nghiệm A/B."
-        },
-        {
-          cram: false,
-          text: "<strong>Vai trò tiền xử lý:</strong> Giảm chiều giúp cải thiện mô hình có giám sát; phát hiện bất thường giúp gán nhãn dữ liệu; <strong>kỹ thuật scaling / normalization</strong> bản chất thuộc học không giám sát vì không dùng nhãn."
-        }
-      ],
-      textbookNote: "Lưu ý phạm vi tài liệu gốc: Tệp Chương 12 trong <code>reference/</code> hiện dừng ở mục <em>12.1 Giới thiệu chung</em> (chưa có phần chi tiết công thức/code cho K-means, DBSCAN, PCA)."
+      ]
     }
   ],
 
   cheatsheet: {
     formulas: [
       {
-        group: "Chuẩn hóa & Khoảng cách (Ch.8)",
-        name: "Min-Max Normalization",
+        group: "Chuẩn hóa thang đo (Ch.5)",
+        name: "Min-Max Normalization (MinMaxScaler)",
         formula: "X_norm = (X - X_min) / (X_max - X_min)",
         note: "Đưa dữ liệu về đoạn [0, 1]; rất nhạy cảm với ngoại lai (outliers).",
         cram: true
       },
       {
-        group: "Chuẩn hóa & Khoảng cách (Ch.8)",
+        group: "Chuẩn hóa thang đo (Ch.5)",
         name: "Z-score Standardization (StandardScaler)",
-        formula: "Z = (X - μ) / σ",
-        note: "Đưa về trung bình μ = 0, độ lệch chuẩn σ = 1.",
+        formula: "Z = (X - Mean) / Std",
+        note: "Đưa về phân phối có Mean = 0, Std = 1; ít nhạy outliers hơn Min-Max.",
         cram: true
       },
       {
-        group: "Chuẩn hóa & Khoảng cách (Ch.8)",
-        name: "Robust Scaler & IQR",
+        group: "Chuẩn hóa thang đo (Ch.5)",
+        name: "Robust Scaling & IQR (RobustScaler)",
         formula: "IQR = Q3 - Q1;  X_robust = (X - Median) / IQR",
-        note: "Dùng trung vị và tứ phân vị nên bền vững trước outliers.",
-        cram: true
-      },
-      {
-        group: "Chuẩn hóa & Khoảng cách (Ch.8)",
-        name: "Khoảng cách Euclidean (KNN / KNNImputer)",
-        formula: "d(xᵢ, xⱼ) = √( Σ (xᵢₖ - xⱼₖ)² )",
-        note: "Đo khoảng cách hình học; bắt buộc cần Feature Scaling trước.",
-        cram: true
-      },
-      {
-        group: "Đánh giá Hồi quy (Ch.11 / GT Ch.14)",
-        name: "MSE & RMSE",
-        formula: "MSE = (1/n) Σ(yᵢ - ŷᵢ)² ;   RMSE = √MSE",
-        note: "RMSE giữ nguyên đơn vị của y, nhạy với sai số lớn (outliers).",
-        cram: true
-      },
-      {
-        group: "Đánh giá Hồi quy (Ch.11 / GT Ch.14)",
-        name: "MAE",
-        formula: "MAE = (1/n) Σ |yᵢ - ŷᵢ|",
-        note: "Ít nhạy với ngoại lai hơn MSE/RMSE.",
-        cram: false
-      },
-      {
-        group: "Đánh giá Hồi quy (Ch.11 / GT Ch.14)",
-        name: "Hệ số xác định R²",
-        formula: "R² = 1 - [ Σ(yᵢ - ŷᵢ)² / Σ(yᵢ - ȳ)² ]",
-        note: "Đo tỷ lệ phương sai của y được mô hình giải thích; gần 1 càng tốt.",
-        cram: true
-      },
-      {
-        group: "Đánh giá Phân loại (Ch.3, 11 / GT Ch.14)",
-        name: "Accuracy",
-        formula: "Accuracy = (TP + TN) / (TP + TN + FP + FN)",
-        note: "Dễ gây hiểu nhầm khi dữ liệu mất cân bằng lớp (imbalanced).",
-        cram: true
-      },
-      {
-        group: "Đánh giá Phân loại (Ch.3, 11 / GT Ch.14)",
-        name: "Precision (Độ chuẩn)",
-        formula: "Precision = TP / (TP + FP)",
-        note: "Ưu tiên tối đa hóa khi cần giảm báo động giả (FP).",
-        cram: true
-      },
-      {
-        group: "Đánh giá Phân loại (Ch.3, 11 / GT Ch.14)",
-        name: "Recall (Độ phủ / Độ nhạy)",
-        formula: "Recall = TP / (TP + FN)",
-        note: "Ưu tiên tối đa hóa khi cần giảm bỏ sót ca dương tính (FN, vd y tế/gian lận).",
-        cram: true
-      },
-      {
-        group: "Đánh giá Phân loại (Ch.3, 11 / GT Ch.14)",
-        name: "F1-Score",
-        formula: "F1 = 2 · (Precision · Recall) / (Precision + Recall)",
-        note: "Trung bình điều hòa của Precision và Recall.",
-        cram: true
-      },
-      {
-        group: "Mô hình & Hàm mất mát (Ch.11)",
-        name: "Ridge (L2) vs Lasso (L1)",
-        formula: "Ridge: Σ(yᵢ - ŷᵢ)² + α·Σwⱼ²  |  Lasso: Σ(yᵢ - ŷᵢ)² + α·Σ|wⱼ|",
-        note: "L1 ép trọng số về đúng 0 (chọn đặc trưng); L2 thu nhỏ đều trọng số.",
-        cram: true
-      },
-      {
-        group: "Mô hình & Hàm mất mát (Ch.11)",
-        name: "Logit & Sigmoid (Logistic Regression)",
-        formula: "g(p) = log(p/(1-p)) ;  P(Y=1|x) = 1 / (1 + e^-(b + w·x))",
-        note: "Ranh giới quyết định P = 0.5 tương ứng b + w·x = 0.",
-        cram: true
-      },
-      {
-        group: "Mô hình & Hàm mất mát (Ch.11)",
-        name: "Gini Impurity & Cross-Entropy",
-        formula: "Gini = 1 - Σpᵢ² ;  Entropy = Σᵢ Σₖ yᵢ,ₖ · (-log pᵢ,ₖ)",
-        note: "Tiêu chuẩn đo độ tinh khiết khi chia nút trong Decision Tree.",
+        note: "Ưu tiên hàng đầu khi dữ liệu có nhiều outliers mà không muốn xóa bỏ.",
         cram: true
       }
     ],
-    scalingMatrix: [
+    commandSections: [
       {
-        algorithm: "KNN (Classifier / Regressor)",
-        needsScaling: "CẦN",
-        reason: "Dựa trực tiếp vào khoảng cách Euclidean giữa các điểm.",
-        cram: true
+        id: "cs-python",
+        chipKey: "python",
+        tocLabel: "Câu lệnh Python",
+        title: "Tổng hợp câu lệnh quan trọng: Python",
+        intro: "Python tự nhận diện kiểu dữ liệu khi gán giá trị, dùng thụt lề (4 dấu cách) để phân khối lệnh thay cho ngoặc nhọn {}.",
+        groups: [
+          {
+            title: "1. Khai báo biến & Kiểu dữ liệu cơ bản",
+            columns: ["Nội dung", "Cú pháp / Ví dụ", "Giải thích & Bẫy đề thi"],
+            codeCols: [1],
+            rows: [
+              ["Gán biến & Kiểu cơ bản (int, float, str, bool)", ["x = 10; diem = 8.5", "ten = \"An\"; ok = True"], "int (nguyên), float (thực), str (nháy đơn/kép), bool (chỉ nhận True hoặc False)."],
+              ["Kiểm tra kiểu dữ liệu", "type(x)", { text: "Trả về kiểu hiện tại của biến.", trap: "Định dạng output chuẩn: <class 'int'>, <class 'float'>." }],
+              ["Ép kiểu thủ công", "int(\"5\"), float(3), str(10)", "Chuyển đổi tường minh giữa số nguyên, số thực và chuỗi."]
+            ]
+          },
+          {
+            title: "2. Các kiểu dữ liệu cấu trúc (Collection Data Types)",
+            columns: ["Kiểu dữ liệu", "Cú pháp / Thao tác cơ bản", "Đặc điểm & Bẫy đề thi"],
+            codeCols: [1],
+            rows: [
+              ["List (Danh sách)", ["my_list = [1, \"An\", 3.5, 1]", "my_list[0]; my_list.append(4); my_list.remove(\"An\")"], "Có thứ tự, thay đổi được (mutable), cho phép trùng lặp."],
+              ["Tuple (Bộ dữ liệu)", ["my_tuple = (1, 2, \"An\")", "my_tuple[1]"], { text: "Có thứ tự, bất biến (immutable) — không thể thêm/sửa/xóa trực tiếp phần tử.", trap: "Bẫy: Nếu tuple chứa list (vd t = ([1,2], 3)), sửa bên trong list t[0][1] = 4 vẫn hợp lệ; gán t[1] = 4 mới báo TypeError." }],
+              ["Set (Tập hợp)", ["my_set = {1, 2, 3, 3}  # → {1, 2, 3}", "my_set.add(4); my_set.remove(2)"], "Không thứ tự, không chỉ mục (my_set[0] báo TypeError), tự loại bỏ trùng lặp."],
+              ["Dictionary (Từ điển)", ["my_dict = {\"ten\": \"An\", \"tuoi\": 20}", "my_dict[\"ten\"]; my_dict[\"tuoi\"] = 21; del my_dict[\"tuoi\"]"], "Lưu cặp key: value; khóa (key) phải duy nhất. Dùng {} tạo dict rỗng (không phải set)."]
+            ]
+          },
+          {
+            title: "Bảng so sánh nhanh 4 kiểu dữ liệu cấu trúc",
+            columns: ["Kiểu dữ liệu", "Ký hiệu", "Thứ tự (Chỉ mục)", "Thay đổi được?", "Trùng lặp phần tử?"],
+            codeCols: [1],
+            rows: [
+              ["List", "[ ]", "Có", "Có", "Có"],
+              ["Tuple", "( )", "Có", "Không", "Có"],
+              ["Set", "{ }", "Không", "Có (thêm/xóa)", "Không"],
+              ["Dict", "{k: v}", "Có (từ bản 3.7+)", "Có", "Khóa: Không / Giá trị: Có"]
+            ]
+          },
+          {
+            title: "3. Toán tử số học",
+            columns: ["Phép toán", "Cú pháp ví dụ", "Kết quả & Bẫy đề thi"],
+            codeCols: [1],
+            rows: [
+              ["Cộng / Trừ / Nhân", "5 + 3;  5 - 3;  5 * 3", "Cho 8, 2, 15 (giữ int nếu hai toán hạng là int)."],
+              ["Chia số thực (/)", "5 / 2;  10 / 2", { text: "Cho 2.5 và 5.0.", trap: "Bẫy: Toán tử / luôn trả về float (<class 'float'>), kể cả khi chia hết." }],
+              ["Chia lấy phần nguyên (//)", "5 // 2", "Cho 2 — luôn làm tròn xuống số nguyên gần nhất; giữ int nếu cả hai là int."],
+              ["Chia lấy dư (%) & Lũy thừa (**)", "5 % 2;  2 ** 3", { text: "5 % 2 → 1 (modulo); 2 ** 3 → 8 (tương đương 2³).", trap: "Bẫy so sánh: 2 == 2.0 là True (giá trị), nhưng 2 is 2.0 là False (định danh bộ nhớ)." }]
+            ]
+          },
+          {
+            title: "4. Nhập xuất & Câu lệnh điều kiện (If - Else)",
+            columns: ["Dạng lệnh", "Cú pháp / Ví dụ", "Giải thích & Bẫy đề thi"],
+            codeCols: [1],
+            rows: [
+              ["In & Nhập dữ liệu", ["print(\"Xin chào\")", "chuoi = input(\"Nhập: \")"], { text: "print() hiển thị ra console.", trap: "Bẫy: input() luôn trả về kiểu chuỗi (str), cần ép kiểu nếu tính toán số." }],
+              ["If / If - Else / If - Elif - Else", ["if dk_1: ...", "elif dk_2: ...", "else: ..."], "Kiểm tra từ trên xuống, chỉ chạy nhánh đúng đầu tiên; sai hết mới vào else."],
+              ["If rút gọn (Ternary)", "kq = x1 if dieu_kien else x2", "Gán x1 nếu điều kiện True, ngược lại gán x2."]
+            ]
+          },
+          {
+            title: "5. Vòng lặp (For & While) & Lệnh kiểm soát",
+            columns: ["Dạng vòng lặp / Lệnh", "Cú pháp / Ví dụ", "Giải thích"],
+            codeCols: [1],
+            rows: [
+              ["Vòng lặp for với range", "for i in range(5): print(i)", "i chạy từ 0 đến 4 (range(n) chạy từ 0 đến n - 1, không gồm n)."],
+              ["Vòng lặp for duyệt tập hợp", "for item in my_list: print(item)", "Lần lượt lấy từng phần tử trong List, Tuple, Set, String."],
+              ["Vòng lặp while", "while dieu_kien: ...", "Tiếp tục lặp chừng nào điều kiện còn True."],
+              ["Ngắt & Bỏ qua lượt lặp", "break  /  continue", "break thoát hẳn khỏi vòng lặp; continue bỏ qua phần còn lại của lượt hiện tại để sang lượt tiếp."]
+            ]
+          },
+          {
+            title: "6. Định nghĩa & Gọi hàm (Functions)",
+            columns: ["Thành phần hàm", "Cú pháp / Ví dụ", "Giải thích"],
+            codeCols: [1],
+            rows: [
+              ["Hàm cơ bản & Tham số", ["def xin_chao(): print(\"Hello!\")", "def chao_ten(ten): print(\"Chào\", ten)"], "Đóng gói code tái sử dụng; truyền đối số qua tham số."],
+              ["Tham số mặc định & Trả về", ["def tinh_luong(luong, thuong=0): ...", "def tinh_tong(a, b): return a + b"], "Không truyền thuong thì lấy mặc định 0; dùng return để trả kết quả ra ngoài."],
+              ["Hàm ẩn danh (lambda)", ["binh_phuong = lambda x: x ** 2", "binh_phuong(5)  # → 25"], "Viết nhanh hàm ngắn trên một dòng."]
+            ]
+          }
+        ]
       },
       {
-        algorithm: "SVM & Neural Networks",
-        needsScaling: "CẦN",
-        reason: "Nhạy cảm với thang đo và tốc độ hội tụ tối ưu hóa (Giáo trình Ch.8).",
-        cram: true
+        id: "cs-numpy",
+        chipKey: "numpy",
+        tocLabel: "Câu lệnh NumPy",
+        title: "Tổng hợp câu lệnh quan trọng: NumPy",
+        intro: "Import chuẩn: import numpy as np. Mảng ndarray lưu dữ liệu đồng nhất, thao tác vector hóa nhanh hơn vòng lặp Python.",
+        groups: [
+          {
+            title: "1. Khai báo & Tạo mảng (Array Creation)",
+            columns: ["Chức năng", "Cú pháp / Ví dụ", "Giải thích & Kết quả"],
+            codeCols: [1],
+            rows: [
+              ["Tạo mảng từ List", ["np.array([1, 2, 3])", "np.array([[1, 2], [3, 4]])"], "Tạo mảng 1 chiều hoặc đa chiều (ma trận) từ danh sách Python."],
+              ["Mảng toàn 0 / toàn 1 / đơn vị", ["np.zeros(5); np.zeros((2, 3))", "np.ones((3, 3)); np.eye(3)"], "zeros/ones tạo số thực 0.0 hoặc 1.0 theo tuple (hàng, cột); eye(3) tạo ma trận đơn vị 3×3."],
+              ["Mảng tăng dần (arange)", "np.arange(0, 10, 2)", "Từ start đến sát stop theo step → [0, 2, 4, 6, 8] (không gồm 10)."],
+              ["Mảng chia đều (linspace)", "np.linspace(0, 1, 5)", "Chia đoạn [0, 1] thành 5 điểm đều → [0., 0.25, 0.5, 0.75, 1.] (gồm cả điểm cuối)."],
+              ["Mảng số ngẫu nhiên", ["np.random.rand(2, 3)", "np.random.randint(1, 10, size=(2, 2))"], "rand: số thực trong [0, 1); randint: số nguyên từ 1 đến sát 10."]
+            ]
+          },
+          {
+            title: "2. Kiểm tra thông tin cấu trúc mảng",
+            columns: ["Chức năng", "Thuộc tính / Lệnh", "Ý nghĩa & Bẫy đề thi"],
+            codeCols: [1],
+            rows: [
+              ["Kích thước mảng", "arr.shape", { text: "Trả về Tuple (số_hàng, số_cột), vd (2, 3).", trap: "Bẫy: np.array([[1, 2], [3, 4]]).shape → (2, 2), phân biệt với mảng 1D (4,)." }],
+              ["Số chiều & Kiểu phần tử", "arr.ndim;  arr.dtype", "ndim trả số chiều (1, 2, 3...); dtype trả kiểu phần tử (int64, float64...)."],
+              ["Thay đổi hình dạng", "arr.reshape(hàng, cột)", "Biến đổi sang kích thước mới (tổng số phần tử phải giữ nguyên)."]
+            ]
+          },
+          {
+            title: "3. Trích xuất dữ liệu & Phần tử (Indexing & Slicing)",
+            columns: ["Phương pháp", "Cú pháp / Ví dụ", "Giải thích & Bẫy đề thi"],
+            codeCols: [1],
+            rows: [
+              ["Truy cập & Cắt mảng 1D", ["arr[0];  arr[-1]", "arr[1:5];  arr[:3];  arr[::2]"], "Index bắt đầu từ 0 (-1 là cuối). Slicing [start:stop:step] lấy từ start đến sát stop."],
+              ["Đảo ngược mảng (Slicing âm)", "arr[::-1]", { text: "Bước nhảy step = -1 duyệt từ cuối về đầu mảng.", trap: "Lưu ý: Slicing NumPy trả về View (sửa view làm đổi mảng gốc)." }],
+              ["Truy cập & Cắt mảng 2D", ["arr[0, 2]", "arr[0, :];  arr[:, 1];  arr[0:2, 1:3]"], "Cú pháp arr[hàng, cột]: lấy ô đơn lẻ, nguyên hàng 0, nguyên cột 1, hoặc khối con."],
+              ["Lọc điều kiện (Boolean Indexing)", "arr[arr > 5]", "Trả về mảng 1D gồm các phần tử > 5 (luôn tạo bản sao Copy)."],
+              ["Lọc theo vị trí (Fancy Indexing)", "arr[[0, 2, 4]]", "Truyền List chỉ mục để lấy các phần tử tại vị trí 0, 2, 4 (tạo bản sao Copy)."],
+              ["Tìm vị trí thỏa mãn", "np.where(arr > 5)", { text: "Trả về Tuple chứa chỉ mục (index) các phần tử > 5.", trap: "Phân biệt với dạng 3 tham số np.where(cond, x, y) trả về giá trị." }]
+            ]
+          },
+          {
+            title: "Bảng tổng hợp nhanh cú pháp cắt mảng 2D (arr[hàng, cột])",
+            columns: ["Vùng cắt mong muốn", "Cú pháp NumPy tương ứng"],
+            codeCols: [1],
+            rows: [
+              ["Lấy nguyên một hàng i", "arr[i, :]"],
+              ["Lấy nguyên một cột j", "arr[:, j]"],
+              ["Lấy một vài hàng liên tiếp (h1 đến sát h2)", "arr[h1:h2, :]"],
+              ["Lấy một vài cột liên tiếp (c1 đến sát c2)", "arr[:, c1:c2]"],
+              ["Lấy khối ma trận con ở giữa", "arr[h1:h2, c1:c2]"]
+            ]
+          },
+          {
+            title: "4. Phép tính Element-wise & Broadcasting",
+            columns: ["Phép toán", "Toán tử & Hàm tương đương", "Mô tả & Bẫy đề thi"],
+            codeCols: [1],
+            rows: [
+              ["Cộng / Trừ / Chia từng phần tử", ["arr1 + arr2  |  np.add(arr1, arr2)", "arr1 - arr2  |  np.subtract(arr1, arr2)", "arr1 / arr2  |  np.divide(arr1, arr2)"], "Thực hiện Element-wise trên từng cặp phần tử cùng vị trí."],
+              ["Nhân từng phần tử & Lũy thừa", ["arr1 * arr2  |  np.multiply(arr1, arr2)", "arr1 ** 2    |  np.power(arr1, 2)"], { text: "Bình phương/nhân từng phần tử tương ứng.", trap: "Bẫy: * là nhân từng phần tử, KHÔNG phải nhân ma trận (@)." }],
+              ["Broadcasting (khác kích thước)", "arr_2d + arr_1d", "Mảng (3×3) + (1×3): mảng 1D tự động mở rộng lặp lại thành 3 hàng để cộng."]
+            ]
+          },
+          {
+            title: "5. Các phép tính thống kê (Statistical Functions)",
+            note: "Mặc định tính trên toàn bộ mảng. Thêm axis=0 (tính theo cột) hoặc axis=1 (tính theo hàng).",
+            columns: ["Phép toán", "Cú pháp cơ bản", "Giải thích"],
+            codeCols: [1],
+            rows: [
+              ["Tổng & Trung bình & Trung vị", ["np.sum(arr) hoặc arr.sum()", "np.mean(arr);  np.median(arr)"], { text: "sum: tổng; mean: trung bình cộng; median: trung vị sau khi sắp xếp.", trap: "Bẫy NaN: Trong NumPy, nếu mảng có NaN thì np.sum() trả về nan — phải dùng np.nansum(), np.nanmean()." }],
+              ["Độ lệch chuẩn & Phương sai", "np.std(arr);  np.var(arr)", "std: độ lệch chuẩn; var: phương sai (bình phương độ lệch chuẩn)."],
+              ["Giá trị vs Vị trí cực trị", ["np.max(arr) / np.min(arr)", "np.argmax(arr) / np.argmin(arr)"], "max/min trả giá trị lớn/nhỏ nhất; argmax/argmin trả chỉ mục (index) của chúng."]
+            ]
+          },
+          {
+            title: "6. Phép tính ma trận & Đại số tuyến tính",
+            columns: ["Phép toán", "Cú pháp câu lệnh", "Ý nghĩa toán học & Điều kiện"],
+            codeCols: [1],
+            rows: [
+              ["Nhân ma trận", "A @ B  hoặc  np.dot(A, B)", "Nhân ma trận đại số (Hàng × Cột). Điều kiện: Số cột A = Số hàng B."],
+              ["Chuyển vị ma trận", "A.T  hoặc  np.transpose(A)", "Đổi các hàng thành cột và ngược lại."],
+              ["Định thức & Ma trận nghịch đảo", "np.linalg.det(A);  np.linalg.inv(A)", "det(A): định thức ma trận vuông; inv(A): nghịch đảo A⁻¹ (đk: det(A) ≠ 0)."],
+              ["Giải hệ phương trình tuyến tính", "np.linalg.solve(A, b)", "Tìm nghiệm x cho hệ phương trình dạng Ax = b."]
+            ]
+          }
+        ]
       },
       {
-        algorithm: "Logistic Regression, Ridge, Lasso, SGDRegressor",
-        needsScaling: "CẦN",
-        reason: "Tối ưu bằng Hạ Gradient (Gradient Descent) và/hoặc có phạt độ lớn hệ số w.",
-        cram: true
-      },
-      {
-        algorithm: "Decision Tree & Random Forest",
-        needsScaling: "KHÔNG CẦN",
-        reason: "Chia nhánh theo ngưỡng từng đặc trưng độc lập, bất biến với co giãn đơn vị.",
-        cram: true
-      },
-      {
-        algorithm: "Linear Regression (OLS)",
-        needsScaling: "KHÔNG BẮT BUỘC",
-        reason: "Dự đoán OLS bất biến với phép đổi thang đo (Giáo trình 14.4.11).",
-        cram: true
+        id: "cs-pandas",
+        chipKey: "pandas",
+        tocLabel: "Câu lệnh Pandas",
+        title: "Tổng hợp câu lệnh quan trọng: Pandas",
+        intro: "Import chuẩn: import pandas as pd và import numpy as np.",
+        groups: [
+          {
+            title: "1. Khai báo & Xem thông tin cơ bản",
+            columns: ["Chức năng", "Cú pháp / Ví dụ", "Giải thích"],
+            codeCols: [1],
+            rows: [
+              ["Tạo Series & DataFrame", ["s = pd.Series([10, 20], index=['a', 'b'])", "df = pd.DataFrame({'Tên': ['An'], 'Tuổi': [20]})"], "Series: mảng 1D có nhãn chỉ mục; DataFrame: bảng 2D từ Dictionary."],
+              ["Xem dữ liệu đầu / cuối", "df.head(n);  df.tail(n)", "Hiển thị n hàng đầu tiên hoặc cuối cùng (mặc định n = 5)."],
+              ["Xem cấu trúc tổng quát", "df.shape;  df.info();  df.columns", "shape: (số_hàng, số_cột); info(): kiểu dữ liệu & số dòng khác null; columns: tên các cột."]
+            ]
+          },
+          {
+            title: "2. Thao tác biến đổi cột",
+            columns: ["Chức năng", "Cú pháp / Ví dụ", "Giải thích"],
+            codeCols: [1],
+            rows: [
+              ["Thêm cột mới", ["df['Cột_Mới'] = 0", "df['Tổng'] = df['Toán'] + df['Văn']"], "Điền hằng số hoặc tạo cột mới từ phép tính giữa các cột sẵn có."],
+              ["Thêm cột 1 điều kiện", "df['KQ'] = np.where(df['Điểm'] >= 5, 'Đạt', 'Trượt')", "Đúng điều kiện điền 'Đạt', ngược lại điền 'Trượt'."],
+              ["Thêm cột nhiều điều kiện", ["dk = [df['Điểm'] >= 8, df['Điểm'] >= 5]", "kq = ['Giỏi', 'Khá']", "df['Xếp_Loại'] = np.select(dk, kq, default='TB')"], "Kiểm tra từ trên xuống để gán nhãn tương ứng; không trúng nhánh nào lấy default."],
+              ["Đổi tên & Xóa cột trực tiếp", ["df.rename(columns={'Cũ': 'Mới'}, inplace=True)", "df.drop(columns=['Tên_Cột'], inplace=True)"], "Tham số inplace=True sửa trực tiếp lên DataFrame gốc."],
+              ["Xóa / Lọc giữ nguyên bảng gốc", ["df_moi = df.drop(columns=['Tên_Cột'])", "df_moi = df[['Cột_1', 'Cột_2']]"], "Trả về DataFrame mới df_moi, bảng df gốc không bị thay đổi."]
+            ]
+          },
+          {
+            title: "3. Lọc & Trích xuất dữ liệu",
+            columns: ["Chức năng", "Cú pháp / Ví dụ", "Giải thích & Bẫy đề thi"],
+            codeCols: [1],
+            rows: [
+              ["Chọn 1 cột vs nhiều cột", ["df['Tên_Cột']", "df[['Cột_1', 'Cột_2']]"], "1 ngoặc [] trả về Series; 2 ngoặc [[]] trả về DataFrame con."],
+              ["Lọc theo Vị trí (.iloc) vs Nhãn (.loc)", ["df.iloc[0:5, 0:2]", "df.loc[0:5, 'Tên':'Tuổi']"], { text: "iloc theo vị trí nguyên (bỏ điểm cuối); loc theo tên nhãn (gồm cả điểm cuối). df.iloc[[0]] → DataFrame; df.iloc[0] → Series.", trap: "Bẫy: data.iloc[[1, 2], [3, 0, 1]] trả về DataFrame con (hàng vị trí 1, 2 × cột vị trí 3, 0, 1). Tránh gán df['a'][0] = 10 (SettingWithCopyWarning)." }],
+              ["Lọc 1 điều kiện", "df[df['Tuổi'] > 20]", "Lọc các hàng thỏa điều kiện tại cột 'Tuổi'."],
+              ["Lọc nhiều điều kiện (& / |)", ["df[(df['Tuổi'] > 20) & (df['Phái'] == 'Nam')]", "df[(df['Điểm'] > 8) | (df['Điểm'] < 5)]"], { text: "& là VÀ (tất cả đúng); | là HOẶC (chỉ cần 1 đúng).", trap: "Bẫy: Bắt buộc bọc từng điều kiện trong dấu ngoặc đơn ()." }],
+              ["Lọc theo danh sách (.isin)", "df[df['Thành_Phố'].isin(['Hà Nội', 'HCM'])]", "Lọc các dòng có giá trị nằm trong danh sách liệt kê."]
+            ]
+          },
+          {
+            title: "4. Các phép tính toán học & Thống kê",
+            note: "Mặc định Pandas tự bỏ qua NaN khi tính theo từng cột (axis=0). Muốn tính theo từng dòng thì truyền axis=1.",
+            columns: ["Phép toán", "Cú pháp / Ví dụ", "Giải thích"],
+            codeCols: [1],
+            rows: [
+              ["Tóm tắt thống kê nhanh", "df.describe()", "Trả bảng thống kê (count, mean, std, min, 25%, 50%, 75%, max) cho cột số."],
+              ["Tổng / Trung bình / Trung vị", "df['Lương'].sum(); df['Tuổi'].mean(); df['Lương'].median()", "sum: tổng; mean: trung bình cộng; median: trung vị giữa dãy."],
+              ["Cực trị & Tổng tích lũy", ["df['Điểm'].max() / df['Điểm'].min()", "df['Doanh_Thu'].cumsum()"], "max/min lấy cực trị cột; cumsum tính tổng cộng dồn qua từng hàng."],
+              ["Đếm tần suất vs Đếm hợp lệ", ["df['Giới_Tính'].value_counts()", "df['Tên'].count()"], "value_counts() đếm số lần xuất hiện từng giá trị; count() đếm tổng dòng khác NaN."]
+            ]
+          },
+          {
+            title: "5. Đọc & Lưu trữ dữ liệu (Data I/O)",
+            columns: ["Định dạng", "Cú pháp ĐỌC (Read)", "Cú pháp LƯU (Write)", "Ghi chú quan trọng"],
+            codeCols: [1, 2],
+            rows: [
+              ["File Text (.txt)", "pd.read_csv('f.txt', sep='\\t')", "df.to_csv('f.txt', sep='\\t', index=False)", "Chỉ định ký tự phân tách sep (thường là Tab \\t)."],
+              ["CSV (.csv)", "pd.read_csv('file.csv')", "df.to_csv('file.csv', index=False)", "Luôn thêm index=False khi lưu để tránh sinh thêm cột số thứ tự."],
+              ["Excel (.xlsx)", "pd.read_excel('file.xlsx')", "df.to_excel('file.xlsx', index=False)", "Cần cài thư viện hỗ trợ: pip install openpyxl."],
+              ["JSON (.json)", "pd.read_json('file.json')", "df.to_json('file.json', orient='records', force_ascii=False)", "force_ascii=False giữ nguyên tiếng Việt có dấu khi xuất JSON."],
+              ["SQL Database", "pd.read_sql('SELECT...', con)", "df.to_sql('table', con, if_exists='replace', index=False)", "con là biến kết nối DB; if_exists='replace' ghi đè nếu bảng đã tồn tại."],
+              ["Clipboard", "pd.read_clipboard()", "df.to_clipboard(index=False)", "Đọc dữ liệu vừa Ctrl+C hoặc chép DataFrame vào bộ nhớ tạm."]
+            ]
+          }
+        ]
       }
     ],
-    apis: [
-      { area: "Python", syntax: "list.append() / tuple / dict / set()", behavior: "{} là dict rỗng; set() tạo set rỗng; slicing [a:b] bỏ b.", cram: false },
-      { area: "NumPy", syntax: "arr[a:b] vs arr[[0,2]] vs arr[arr>0]", behavior: "Slicing trả View; Fancy & Boolean indexing trả Copy.", cram: true },
-      { area: "NumPy", syntax: "A @ B / np.dot(A, B) vs A * B", behavior: "@ là nhân ma trận; * là nhân từng phần tử (element-wise).", cram: true },
-      { area: "NumPy", syntax: "np.where(cond, x, y)", behavior: "Thay if-else theo vector trên toàn mảng.", cram: false },
-      { area: "Pandas", syntax: "df.loc[r, c] vs df.iloc[i, j]", behavior: "loc theo nhãn (cắt lát gồm điểm cuối); iloc theo vị trí nguyên (bỏ điểm cuối).", cram: true },
-      { area: "Pandas", syntax: "df.sub(s, axis='index')", behavior: "Khớp Series với chỉ số hàng DataFrame thay vì mặc định theo cột.", cram: false },
-      { area: "Pandas I/O", syntax: "pd.read_csv(f, na_values=..., keep_default_na=False, chunksize=N)", behavior: "Đọc tùy chỉnh NA và đọc theo khối tránh tràn RAM.", cram: true },
-      { area: "Làm sạch", syntax: "pd.cut(x, bins) vs pd.qcut(x, q)", behavior: "cut chia theo biên giá trị; qcut chia theo phân vị (đều số lượng mẫu).", cram: true },
-      { area: "Biến đổi", syntax: "pd.merge(..., how='inner'|'left'|'right'|'outer')", behavior: "Nối theo cột khóa kiểu SQL JOIN; mặc định 'inner'.", cram: true },
-      { area: "Biến đổi", syntax: "stack() / unstack() / pivot() / pd.melt()", behavior: "stack/melt chuyển Wide → Long; unstack/pivot chuyển Long → Wide.", cram: true },
-      { area: "Sklearn", syntax: "train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)", behavior: "Trộn ngẫu nhiên và giữ tỷ lệ lớp với stratify.", cram: true },
-      { area: "Sklearn", syntax: "scaler.fit_transform(X_train) -> scaler.transform(X_test)", behavior: "Học tham số chuẩn hóa chỉ trên Train để chống Data Leakage.", cram: true }
+    extraApis: [
+      { area: "Làm sạch (Ch.5)", syntax: "df.dropna(how='any'|'all', thresh=3) / df.fillna(...) / df.drop_duplicates(keep='first'|'last'|False)", behavior: "Xử lý thiếu (MCAR/MAR/MNAR; mean, median, mode, ffill/bfill, interpolate) và lọc trùng.", cram: true },
+      { area: "Mã hóa (Ch.5)", syntax: "pd.get_dummies(df, drop_first=True) / df['c'].astype('category')", behavior: "Nominal dùng One-Hot (drop_first tránh đa cộng tuyến); Ordinal giữ đúng thứ tự.", cram: true },
+      { area: "MultiIndex & Gộp (Ch.6)", syntax: "pd.merge(..., how='inner'|'left'|'right'|'outer') / pd.concat(..., axis=0|1) / .xs()", behavior: "NaN trong khóa merge KHÔNG bao giờ khớp nhau; combine_first() lấp khuyết từ bảng khác.", cram: true },
+      { area: "Tái cấu trúc (Ch.6)", syntax: "df.melt() / df.pivot() / df.pivot_table(aggfunc='mean') / stack() / unstack()", behavior: "melt/stack chuyển Wide → Long; pivot lỗi nếu cặp trùng (dùng pivot_table).", cram: true },
+      { area: "Matplotlib (Ch.7)", syntax: "fig, axes = plt.subplots(r, c) / fig.savefig('c.png', dpi=400)", behavior: "Tránh cắt trục y ≠ 0, tránh 3D; 3 bảng màu Qualitative / Sequential / Diverging.", cram: true },
+      { area: "Seaborn (Ch.7)", syntax: "sns.barplot() / histplot(kde=True) / regplot() / pairplot() / catplot()", behavior: "barplot kèm thanh tin cậy 95%; biểu đồ tương tác web dùng Plotly, Bokeh, Altair.", cram: true }
     ]
   },
 
@@ -548,117 +468,107 @@ window.STUDY_DATA = {
       id: "trap-1",
       kind: "Đoán Output Code",
       cram: true,
-      source: "4. Python cơ bản",
-      title: "Tuple bất biến nhưng chứa List bên trong",
-      prompt: "Đoạn code sau có báo lỗi ở cả 2 phép gán không, và giá trị cuối của x là gì?",
-      code: "x = ([1, 2, 3], 5)\nx[1] = 7\nx[0][1] = 4",
-      answer: "<strong>Dòng <code>x[1] = 7</code> báo lỗi <code>TypeError</code></strong> vì tuple bất biến. Tuy nhiên dòng <code>x[0][1] = 4</code> chạy bình thường vì phần tử thứ 0 là một <code>list</code> (khả biến), kết quả <code>x = ([1, 4, 3], 5)</code>."
+      source: "Phụ lục & Ch.2.1",
+      title: "Phép chia <code>/</code> &amp; So sánh <code>==</code> vs <code>is</code>",
+      prompt: "Kết quả của <code>type(10 / 2)</code>, <code>2 == 2.0</code> và <code>2 is 2.0</code> là gì?",
+      code: "print(type(10 / 2))\nprint(2 == 2.0, 2 is 2.0)",
+      answer: "<strong><code>&lt;class 'float'&gt;</code></strong> và <strong><code>True False</code></strong>. Phép chia <code>/</code> luôn trả về <code>float</code> (<code>5.0</code>); <code>==</code> so sánh giá trị nên <code>True</code>, còn <code>is</code> so sánh định danh đối tượng trong bộ nhớ nên <code>False</code>."
     },
     {
       id: "trap-2",
       kind: "Đoán Output Code",
-      cram: false,
-      source: "4. Python cơ bản",
-      title: "Tác dụng phụ (Side effect) khi truyền List vào hàm",
-      prompt: "Giá trị của <code>out</code> và biến gốc <code>l</code> sau khi gọi hàm là bao nhiêu?",
-      code: "def silly_sum(my_list):\n    my_list.append(0)\n    return sum(my_list)\nl = [1, 2, 3, 4]\nout = silly_sum(l)",
-      answer: "<strong><code>out = 10</code> và <code>l</code> bị biến đổi thành <code>[1, 2, 3, 4, 0]</code></strong>. Vì <code>list</code> là kiểu khả biến, <code>append(0)</code> sửa trực tiếp đối tượng gốc."
+      cram: true,
+      source: "Phụ lục & Ch.2.2",
+      title: "Khởi tạo rỗng <code>{}</code> vs <code>set()</code>",
+      prompt: "Biến <code>a = {}</code> có phải là một tập hợp (<code>set</code>) rỗng không?",
+      code: "a = {}\nb = set()\nprint(type(a), type(b))",
+      answer: "<strong>KHÔNG:</strong> <code>{}</code> luôn tạo ra <strong>Dictionary rỗng</strong> (<code>&lt;class 'dict'&gt;</code>). Muốn tạo Set rỗng bắt buộc phải dùng <code>set()</code>."
     },
     {
       id: "trap-3",
       kind: "Đoán Output Code",
       cram: true,
-      source: "5. NumPy cơ bản",
-      title: "Slicing trong NumPy: View hay Copy?",
-      prompt: "Sau khi gán <code>arr_slice_view[1] = 12345</code>, mảng gốc <code>arr_slice_basic</code> có thay đổi không?",
-      code: "arr_slice_basic = np.arange(10)\narr_slice_basic[5:8] = 12\narr_slice_view = arr_slice_basic[5:8]\narr_slice_view[1] = 12345\narr_slice_basic",
-      answer: "<strong>CÓ thay đổi:</strong> <code>array([0, 1, 2, 3, 4, 12, 12345, 12, 8, 9])</code>. Lát cắt NumPy trả về <strong>View</strong> dùng chung bộ nhớ với mảng gốc (khác Python list luôn tạo bản sao)."
+      source: "Phụ lục & Ch.2.2",
+      title: "Tuple bất biến nhưng chứa List bên trong",
+      prompt: "Đoạn code <code>t = ([1, 2], 3)</code> bị lỗi ở dòng nào?",
+      code: "t = ([1, 2], 3)\n# t[0] = [4]    # (1)\nt[0][1] = 4     # (2)\nprint(t)",
+      answer: "Dòng <code>(1)</code> báo <strong><code>TypeError</code></strong> vì gán lại phần tử của tuple. Dòng <code>(2)</code> <strong>chạy hợp lệ</strong> và in ra <code>([1, 4], 3)</code> vì phần tử <code>t[0]</code> là một <code>list</code> (khả biến)."
     },
     {
       id: "trap-4",
       kind: "Đoán Output Code",
       cram: true,
-      source: "5. NumPy cơ bản",
-      title: "Fancy Indexing với 2 mảng chỉ số",
-      prompt: "Kết quả của biểu thức dưới đây có shape là ma trận (4, 4) hay mảng 1 chiều?",
-      code: "arr = np.arange(32).reshape((8, 4))\narr[[1, 5, 7, 2], [0, 3, 1, 2]]",
-      answer: "<strong>Trả về mảng 1 chiều (bản sao):</strong> <code>array([4, 23, 29, 10])</code>. Nó chọn từng cặp tọa độ <code>(1,0), (5,3), (7,1), (2,2)</code>. Muốn lấy khối chữ nhật 4×4 phải dùng <code>np.ix_</code>."
+      source: "Phụ lục & Ch.4.2",
+      title: "Slicing List &amp; <code>.iloc</code> vs <code>.loc</code>",
+      prompt: "Sự khác nhau về phần tử cuối khi cắt lát List / <code>.iloc</code> so với <code>.loc</code>?",
+      code: "nums = [10, 20, 30, 40, 50, 60]\nnums[2:5]\ns.loc['b':'d']\ndf.iloc[[0]]  # vs df.iloc[0]",
+      answer: "List <code>[2:5]</code> và Pandas <code>.iloc[2:5]</code> <strong>KHÔNG</strong> lấy phần tử cuối (chỉ lấy <code>2, 3, 4</code>). Ngược lại <code>.loc['b':'d']</code> <strong>CÓ</strong> lấy cả <code>'d'</code>. Ngoài ra <code>df.iloc[[0]]</code> trả DataFrame, còn <code>df.iloc[0]</code> trả Series."
     },
     {
       id: "trap-5",
       kind: "Đoán Output Code",
       cram: true,
-      source: "6. Giới thiệu về pandas",
-      title: "Bẫy cắt lát Series theo nhãn vs theo số nguyên",
-      prompt: "Hai biểu thức <code>obj[2:4]</code> và <code>obj['b':'c']</code> có bỏ phần tử cuối giống nhau không?",
-      code: "obj = pd.Series(np.arange(4.), index=['a', 'b', 'c', 'd'])\nobj[2:4]\nobj['b':'c']",
-      answer: "<strong>KHÔNG:</strong> <code>obj[2:4]</code> (số nguyên) bỏ chỉ số 4 → trả <code>c: 2.0, d: 3.0</code>. Còn <code>obj['b':'c']</code> (nhãn) <strong>bao gồm cả điểm cuối <code>'c'</code></strong> → trả <code>b: 1.0, c: 2.0</code>."
+      source: "Phụ lục & Ch.3.2",
+      title: "NumPy Slicing (View) vs Copy",
+      prompt: "Gán <code>sub[:] = 100</code> trên lát cắt mảng NumPy <code>sub = arr[1:4]</code> có làm đổi <code>arr</code> gốc không?",
+      code: "arr = np.array([1, 2, 3, 4, 5])\nsub = arr[1:4]\nsub[0] = 100\nprint(arr)",
+      answer: "<strong>CÓ:</strong> Kết quả <code>[1, 100, 3, 4, 5]</code>. Cắt lát NumPy trả về <strong>View</strong> dùng chung bộ nhớ với mảng gốc (muốn tách phải gọi <code>.copy()</code>)."
     },
     {
       id: "trap-6",
-      kind: "Đoán Output Code",
-      cram: false,
-      source: "6. Giới thiệu về pandas",
-      title: "Trừ DataFrame với Series theo hàng vs theo cột",
-      prompt: "Khác biệt giữa <code>frame - series</code> và <code>frame.sub(frame['d'], axis='index')</code>?",
-      code: "frame = pd.DataFrame(np.arange(12.).reshape((4, 3)),\n                     columns=list('bde'), index=['Utah','Ohio','Texas','Oregon'])\nseries = frame.iloc[0]\nframe - series\nframe.sub(frame['d'], axis='index')",
-      answer: "<code>frame - series</code> mặc định khớp theo <strong>tên cột</strong> và trừ xuống các hàng (cho <code>[0,0,0], [3,3,3]...</code>). Còn <code>axis='index'</code> khớp theo <strong>chỉ số hàng</strong> và trừ ngang qua các cột (mọi hàng thành <code>[-1.0, 0.0, 1.0]</code>)."
+      kind: "Bẫy lý thuyết",
+      cram: true,
+      source: "Phụ lục & Ch.3.3, 4.3",
+      title: "Trục <code>axis=0</code> vs <code>axis=1</code> trong NumPy &amp; Pandas",
+      prompt: "Khi gọi <code>arr.mean(axis=0)</code> và <code>df.sum(axis=1)</code>, phép tính chạy theo hàng hay theo cột?",
+      answer: "<strong><code>axis=0</code></strong> thao tác theo chiều dọc (tính kết quả cho <strong>từng cột</strong>); <strong><code>axis=1</code></strong> thao tác theo chiều ngang (tính kết quả cho <strong>từng hàng</strong>)."
     },
     {
       id: "trap-7",
       kind: "Đoán Output Code",
-      cram: false,
-      source: "7. Nhập và lưu trữ dữ liệu",
-      title: "Tác dụng của <code>keep_default_na=False</code> trong <code>read_csv</code>",
-      prompt: "Khi truyền <code>keep_default_na=False</code> cùng <code>na_values={'something': ['two']}</code>, ô trống <code>,,</code> trong CSV có bị biến thành <code>NaN</code> không?",
-      code: "vals = {'message': ['foo', 'NA'], 'something': ['two', 'three']}\npd.read_csv('data/ex5.csv', na_values=vals, keep_default_na=False)",
-      answer: "<strong>KHÔNG:</strong> Ô trống ở cột <code>c</code> vẫn giữ nguyên là khoảng trống (không thành <code>NaN</code>), chỉ những chuỗi được khai báo tường minh trong <code>na_values</code> (như <code>'two'</code>, <code>'foo'</code>, <code>'NA'</code> ở đúng cột đó) mới thành <code>NaN</code>."
+      cram: true,
+      source: "Phụ lục & Ch.3.3, 4.3",
+      title: "Xử lý <code>NaN</code> trong NumPy vs Pandas",
+      prompt: "Khi dữ liệu chứa <code>np.nan</code>, kết quả của <code>np.sum(arr)</code> khác gì <code>df.sum()</code>?",
+      code: "arr = np.array([1.0, np.nan, 3.0])\nprint(np.sum(arr), np.nansum(arr))",
+      answer: "<code>np.sum(arr)</code> trả về <strong><code>nan</code></strong> (phải dùng <code>np.nansum(arr) → 4.0</code>). Ngược lại <code>df.sum()</code> của Pandas mặc định tự động bỏ qua <code>NaN</code> (<code>skipna=True</code>)."
     },
     {
       id: "trap-8",
-      kind: "Đoán Output Code",
+      kind: "Bẫy lý thuyết",
       cram: true,
-      source: "8. Làm sạch và chuẩn bị dữ liệu",
-      title: "<code>pd.cut</code> vs <code>pd.qcut</code> trên cùng dữ liệu",
-      prompt: "Hàm nào đảm bảo số lượng phần tử trong mỗi nhóm (bin) xấp xỉ bằng nhau?",
-      code: "pd.cut(ages, [18, 25, 35, 60, 100])\npd.qcut(data, 4, precision=2)",
-      answer: "<strong><code>pd.qcut</code></strong> chia theo tứ phân vị nên mỗi nhóm có đúng <code>250</code> phần tử (trên 1000 mẫu); còn <code>pd.cut</code> chia theo biên cố định nên số lượng mỗi nhóm chênh lệch (<code>5, 3, 3, 1</code>)."
+      source: "Phụ lục & Ch.2.3",
+      title: "Thứ tự tham số hàm Python &amp; Thiếu <code>return</code>",
+      prompt: "Thứ tự khai báo tham số nào hợp lệ trong <code>def</code>, và hàm không có <code>return</code> trả về gì?",
+      code: "def f(a, b=1, *args, **kwargs):\n    pass",
+      answer: "Thứ tự bắt buộc: <strong>Bắt buộc → Mặc định → <code>*args</code> (tuple) → <code>**kwargs</code> (dict)</strong>. Nếu thiếu lệnh <code>return</code>, hàm mặc định trả về <strong><code>None</code></strong>."
     },
     {
       id: "trap-9",
       kind: "Bẫy lý thuyết",
       cram: true,
-      source: "11. Học máy có giám sát",
-      title: "Tham số <code>C</code> trong LogisticRegression ngược chiều với <code>alpha</code> trong Ridge/Lasso",
-      prompt: "Muốn tăng độ mạnh của chính quy hóa (giảm Overfitting), ta phải tăng hay giảm <code>C</code> và <code>alpha</code>?",
-      answer: "<strong>Giảm <code>C</code></strong> (với <code>LogisticRegression</code>) nhưng <strong>tăng <code>alpha</code></strong> (với <code>Ridge</code>/<code>Lasso</code>). Vì <code>C</code> là nghịch đảo của hệ số phạt: <code>C</code> càng nhỏ, mô hình càng bị ràng buộc đơn giản hơn."
+      source: "Phụ lục & Ch.6.3",
+      title: "<code>pivot()</code> vs <code>pivot_table()</code> khi trùng khóa",
+      prompt: "Chuyện gì xảy ra nếu gọi <code>df.pivot(index, columns, values)</code> trên dữ liệu có cặp <code>(index, columns)</code> lặp lại?",
+      answer: "<code>df.pivot()</code> sẽ <strong>báo lỗi</strong> (<code>ValueError</code>) nếu tồn tại cặp trùng lặp. Khi đó bắt buộc dùng <strong><code>df.pivot_table(..., aggfunc='mean')</code></strong> để tổng hợp."
     },
     {
       id: "trap-10",
       kind: "Bẫy lý thuyết",
       cram: true,
-      source: "Giáo trình Ch.15.2.2",
-      title: "Data Leakage khi dùng <code>StandardScaler</code>",
-      prompt: "Vì sao không được gọi <code>scaler.fit_transform(X)</code> trước khi gọi <code>train_test_split</code>?",
-      answer: "Vì làm vậy khiến <code>mean</code> và <code>std</code> chứa thông tin phân bố của cả tập Test, gây <strong>rò rỉ dữ liệu (Data Leakage)</strong> làm kết quả đánh giá lạc quan giả tạo. Phải chia trước, chỉ <code>fit_transform(X_train)</code> rồi <code>transform(X_test)</code>."
+      source: "Phụ lục & Ch.6.2",
+      title: "<code>pd.merge()</code> khi cột khóa chứa <code>NaN</code>",
+      prompt: "Nếu cả bảng trái và bảng phải đều có giá trị <code>NaN</code> ở cột khóa <code>on='key'</code>, <code>pd.merge()</code> có ghép hai hàng đó lại không?",
+      answer: "<strong>KHÔNG:</strong> Khi dùng <code>pd.merge()</code>, hai hàng đều có khóa là <code>NaN</code> sẽ <strong>không bao giờ được ghép cặp</strong> với nhau."
     },
     {
       id: "trap-11",
       kind: "Bẫy lý thuyết",
       cram: true,
-      source: "10. Trực quan hóa (Giáo trình Ch.12)",
-      title: "Bẫy trục tung của Biểu đồ cột (Bar chart) & Biểu đồ mật độ (KDE)",
-      prompt: "Hai lỗi phổ biến nhất về trục tung khi đọc/vẽ Bar chart và Density plot là gì?",
-      answer: "1) Biểu đồ cột <strong>bắt buộc bắt đầu trục giá trị từ 0</strong> (cắt trục làm phóng đại chênh lệch). 2) Biểu đồ KDE có trục tung là <strong>mật độ xác suất</strong>, không phải số lượng đếm tuyệt đối như Histogram."
-    },
-    {
-      id: "trap-12",
-      kind: "Bẫy lý thuyết",
-      cram: true,
-      source: "3 & 11. Đánh giá phân loại",
-      title: "Dùng Accuracy cho tập dữ liệu mất cân bằng lớp",
-      prompt: "Nếu 99% giao dịch là hợp lệ và 1% là gian lận, một mô hình luôn đoán 'hợp lệ' đạt Accuracy 99% có tốt không?",
-      answer: "<strong>KHÔNG:</strong> Mô hình đạt Accuracy 99% nhưng Recall lớp gian lận bằng 0% (bỏ sót toàn bộ gian lận). Khi mất cân bằng lớp, phải xem <strong>Confusion Matrix, Precision, Recall, F1-score, ROC-AUC</strong> và có thể bật <code>class_weight='balanced'</code>."
+      source: "Ch.7.1–7.2 (Nguyên tắc Wilke)",
+      title: "Bẫy trục tung Bar chart, Biểu đồ 3D &amp; Pie chart",
+      prompt: "Ba lỗi trình bày trực quan hóa phổ biến cần tránh tuyệt đối theo nguyên tắc Wilke là gì?",
+      answer: "1) <strong>Cắt trục tung</strong> (trục y ≠ 0 trên Bar chart làm phóng đại sai lệch). 2) <strong>Hiệu ứng 3D</strong> làm méo tỷ lệ diện tích/góc. 3) <strong>Pie chart</strong> nhiều nhóm (khó so sánh góc; nên thay bằng Bar/Dot plot)."
     }
   ]
 };

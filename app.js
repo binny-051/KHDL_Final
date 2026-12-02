@@ -3,11 +3,14 @@
   const STORAGE_DONE = 'khdl_done_chapters_v1';
   const STORAGE_THEME = 'khdl_theme_v1';
 
+  const validChapterIds = new Set(DATA.chapters.map((c) => c.id));
+  const savedDone = JSON.parse(localStorage.getItem(STORAGE_DONE) || '[]').filter((id) => validChapterIds.has(id));
+
   const state = {
     tab: 'chapters',
     query: '',
-    cramOnly: false,
-    done: new Set(JSON.parse(localStorage.getItem(STORAGE_DONE) || '[]')),
+    csFilter: 'all',
+    done: new Set(savedDone),
     revealed: new Set(),
     activeTocId: ''
   };
@@ -17,7 +20,6 @@
     tocNav: document.getElementById('tocNav'),
     searchInput: document.getElementById('searchInput'),
     searchClearBtn: document.getElementById('searchClearBtn'),
-    cramToggleBtn: document.getElementById('cramToggleBtn'),
     themeToggleBtn: document.getElementById('themeToggleBtn'),
     printBtn: document.getElementById('printBtn'),
     menuToggleBtn: document.getElementById('menuToggleBtn'),
@@ -119,24 +121,19 @@
   }
 
   function renderStatusBanner(visibleCount) {
-    const parts = [];
-    if (state.cramOnly) parts.push('Đang bật chế độ Trọng tâm (Cram Mode)');
-    if (state.query.trim()) parts.push(`Tìm "${state.query.trim()}": ${visibleCount} mục khớp`);
-    if (parts.length === 0) {
+    if (!state.query.trim()) {
       els.statusBanner.hidden = true;
       return;
     }
     els.statusBanner.hidden = false;
     els.statusBanner.innerHTML = `
-      <span>${escapeHtml(parts.join(' · '))}</span>
+      <span>${escapeHtml(`Tìm "${state.query.trim()}": ${visibleCount} mục khớp`)}</span>
       <button type="button" class="copy-ai-btn" id="resetFilterBtn">Hiện tất cả</button>
     `;
     document.getElementById('resetFilterBtn').addEventListener('click', () => {
-      state.cramOnly = false;
       state.query = '';
       els.searchInput.value = '';
       els.searchClearBtn.hidden = true;
-      els.cramToggleBtn.setAttribute('aria-pressed', 'false');
       render();
     });
   }
@@ -146,7 +143,6 @@
     const filtered = DATA.chapters
       .map((ch) => {
         const bullets = ch.bullets.filter((b) => {
-          if (state.cramOnly && !b.cram) return false;
           if (!q.trim()) return true;
           return matchesQuery(ch.title + ' ' + b.text + ' ' + (ch.textbookNote || ''), q);
         });
@@ -164,23 +160,23 @@
     );
 
     if (filtered.length === 0) {
-      els.root.innerHTML = `<div class="empty-state">Không tìm thấy nội dung phù hợp trong 12 chương.</div>`;
+      els.root.innerHTML = `<div class="empty-state">Không tìm thấy nội dung phù hợp trong 7 chương.</div>`;
       return;
     }
 
-    const masthead = !q.trim() && !state.cramOnly
+    const masthead = !q.trim()
       ? `<header class="masthead">
-          <h1>Khoa học dữ liệu trong Kinh tế &amp; Kinh doanh</h1>
+          <h1>Khoa học dữ liệu trong Kinh tế &amp; Lập trình Python</h1>
           <div class="masthead-meta">
-            <span>12 chương trọng tâm</span>
+            <span>${DATA.chapters.length} chương trọng tâm</span>
             <span>·</span>
-            <span>${DATA.cheatsheet.formulas.length} công thức chuẩn</span>
+            <span>${DATA.cheatsheet.formulas.length} công thức chuẩn hóa</span>
             <span>·</span>
             <span>${DATA.traps.length} thẻ bẫy &amp; đoán code</span>
           </div>
         </header>`
       : '';
-    const intro = `<p class="section-intro">Tóm tắt cốt lõi từ 12 bài giảng và Giáo trình NEU. Nhấn <strong>Đã ôn</strong> để lưu tiến độ hoặc <strong>Copy AI</strong> để hỏi thêm cùng <code>AGENT.md</code>.</p>`;
+    const intro = `<p class="section-intro">Tóm tắt cốt lõi theo 7 chuyên đề ôn thi cuối kỳ. Nhấn <strong>Đã ôn</strong> để lưu tiến độ hoặc <strong>Copy AI</strong> để hỏi thêm cùng <code>AGENT.md</code>.</p>`;
     const html = filtered
       .map((ch) => {
         const isDone = state.done.has(ch.id);
@@ -190,7 +186,7 @@
             return `<li class="bullet-item">${badge}${highlightHtml(b.text, q)}</li>`;
           })
           .join('');
-        const noteHtml = ch.textbookNote && (!state.cramOnly || matchesQuery(ch.textbookNote, q))
+        const noteHtml = ch.textbookNote
           ? `<div class="textbook-note"><strong>Bổ sung Giáo trình:</strong> ${highlightHtml(ch.textbookNote, q)}</div>`
           : '';
         const cleanTitle = ch.title.replace(/^Chương \d+:\s*/, '');
@@ -249,37 +245,107 @@
     });
   }
 
+  function cellToSearchText(cell) {
+    if (Array.isArray(cell)) return cell.join(' ');
+    if (cell && typeof cell === 'object') return `${cell.text || ''} ${cell.trap || ''}`;
+    return String(cell || '');
+  }
+
+  function renderCheatsheetCell(cell, isCode, q) {
+    if (isCode) {
+      const items = Array.isArray(cell) ? cell : [cell];
+      const codes = items
+        .map((line) => `<code>${highlightHtml(escapeHtml(String(line)), q)}</code>`)
+        .join('');
+      return items.length > 1 ? `<div class="code-stack">${codes}</div>` : codes;
+    }
+    if (cell && typeof cell === 'object') {
+      const mainHtml = highlightHtml(escapeHtml(cell.text || ''), q);
+      const trapHtml = cell.trap
+        ? `<br><span class="cs-trap">${highlightHtml(escapeHtml(cell.trap), q)}</span>`
+        : '';
+      return mainHtml + trapHtml;
+    }
+    return highlightHtml(escapeHtml(String(cell || '')), q);
+  }
+
   function renderCheatsheet() {
     const q = state.query;
+    const hasQuery = Boolean(q.trim());
+    const activeChip = hasQuery ? 'all' : state.csFilter;
+    const showKey = (key) => activeChip === 'all' || activeChip === key;
+
     const matchItem = (obj) => {
-      if (state.cramOnly && !obj.cram) return false;
-      if (!q.trim()) return true;
+      if (!hasQuery) return true;
       return matchesQuery(Object.values(obj).join(' '), q);
     };
 
-    const formulas = DATA.cheatsheet.formulas.filter(matchItem);
-    const scaling = DATA.cheatsheet.scalingMatrix.filter(matchItem);
-    const apis = DATA.cheatsheet.apis.filter(matchItem);
-    const total = formulas.length + scaling.length + apis.length;
+    const formulas = showKey('formulas') ? DATA.cheatsheet.formulas.filter(matchItem) : [];
+    const extraApis = showKey('extra') ? DATA.cheatsheet.extraApis.filter(matchItem) : [];
+
+    const commandSections = DATA.cheatsheet.commandSections
+      .filter((sec) => showKey(sec.chipKey))
+      .map((sec) => {
+        const groups = sec.groups
+          .map((grp) => {
+            const rows = grp.rows.filter((row) => {
+              if (!hasQuery) return true;
+              const hay = [sec.title, grp.title, grp.note || '', ...row.map(cellToSearchText)].join(' ');
+              return matchesQuery(hay, q);
+            });
+            return { ...grp, visibleRows: rows };
+          })
+          .filter((grp) => grp.visibleRows.length > 0);
+        const rowCount = groups.reduce((acc, g) => acc + g.visibleRows.length, 0);
+        return { ...sec, visibleGroups: groups, rowCount };
+      })
+      .filter((sec) => sec.rowCount > 0);
+
+    const cmdTotal = commandSections.reduce((acc, s) => acc + s.rowCount, 0);
+    const total = formulas.length + cmdTotal + extraApis.length;
 
     renderStatusBanner(total);
-    renderToc([
-      { id: 'cs-formulas', label: `Công thức toán & Đánh giá (${formulas.length})` },
-      { id: 'cs-scaling', label: `Ma trận Feature Scaling (${scaling.length})` },
-      { id: 'cs-apis', label: `Cú pháp Python / Pandas / Sklearn (${apis.length})` }
-    ]);
+
+    const tocItems = [];
+    if (formulas.length > 0) tocItems.push({ id: 'cs-formulas', label: `Công thức chuẩn hóa (${formulas.length})` });
+    commandSections.forEach((sec) => {
+      tocItems.push({ id: sec.id, label: `${sec.tocLabel} (${sec.rowCount})` });
+    });
+    if (extraApis.length > 0) tocItems.push({ id: 'cs-extra', label: `Tiền xử lý & Trực quan hóa (${extraApis.length})` });
+    renderToc(tocItems);
+
+    const chips = [
+      { key: 'all', label: 'Tất cả' },
+      { key: 'formulas', label: 'Công thức' },
+      { key: 'python', label: 'Python' },
+      { key: 'numpy', label: 'NumPy' },
+      { key: 'pandas', label: 'Pandas' },
+      { key: 'extra', label: 'Ch.5–7' }
+    ];
+    const chipBarHtml = `
+      <div class="cs-chip-bar" role="group" aria-label="Lọc nhanh nhóm Cheat Sheet">
+        ${chips
+          .map(
+            (c) => `<button type="button" class="cs-chip${activeChip === c.key ? ' is-active' : ''}" data-cs-chip="${c.key}" aria-pressed="${activeChip === c.key}">${c.label}</button>`
+          )
+          .join('')}
+      </div>
+    `;
+
+    const intro = `<p class="section-intro">Bảng tra cứu nhanh công thức chuẩn hóa, tổng hợp câu lệnh Python, NumPy, Pandas và kỹ thuật Tiền xử lý – Trực quan hóa (Ch.5–7).</p>${chipBarHtml}`;
 
     if (total === 0) {
-      els.root.innerHTML = `<div class="empty-state">Không tìm thấy công thức hoặc hàm phù hợp.</div>`;
+      els.root.innerHTML = `${intro}<div class="empty-state">Không tìm thấy công thức hoặc hàm phù hợp.</div>`;
+      bindCheatSheetChips();
       return;
     }
 
-    let html = `<p class="section-intro">Bảng tra cứu nhanh công thức, quy tắc chuẩn hóa dữ liệu và hàm Python/Pandas/Scikit-learn đối chiếu từ giáo trình.</p>`;
+    let html = intro;
 
     if (formulas.length > 0) {
       html += `
-        <section id="cs-formulas">
-          <h2 class="chapter-title" style="margin-bottom: 12px;">Công thức toán &amp; Chỉ số đánh giá</h2>
+        <section id="cs-formulas" class="cs-section">
+          <h2 class="chapter-title" style="margin-bottom: 12px;">Công thức chuẩn hóa thang đo (Ch.5)</h2>
           <div class="table-wrap">
             <table>
               <thead>
@@ -302,43 +368,56 @@
         </section>`;
     }
 
-    if (scaling.length > 0) {
-      html += `
-        <section id="cs-scaling">
-          <h2 class="chapter-title" style="margin-bottom: 12px;">Ma trận thuật toán: Cần vs Không cần Feature Scaling</h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Thuật toán</th><th>Feature Scaling</th><th>Lý do cốt lõi (Giáo trình Ch.8 &amp; 14)</th></tr>
-              </thead>
-              <tbody>
-                ${scaling
-                  .map(
-                    (s) => `
-                  <tr>
-                    <td><strong>${highlightHtml(escapeHtml(s.algorithm), q)}</strong></td>
-                    <td><span class="cram-badge">${escapeHtml(s.needsScaling)}</span></td>
-                    <td>${highlightHtml(escapeHtml(s.reason), q)}</td>
-                  </tr>`
-                  )
-                  .join('')}
-              </tbody>
-            </table>
-          </div>
-        </section>`;
-    }
+    commandSections.forEach((sec) => {
+      const groupsHtml = sec.visibleGroups
+        .map((grp) => {
+          const codeSet = new Set(grp.codeCols || []);
+          return `
+            <div class="cs-group">
+              <h3 class="cs-subtitle">${highlightHtml(escapeHtml(grp.title), q)}</h3>
+              ${grp.note ? `<p class="cs-note">${highlightHtml(escapeHtml(grp.note), q)}</p>` : ''}
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>${grp.columns.map((col) => `<th>${escapeHtml(col)}</th>`).join('')}</tr>
+                  </thead>
+                  <tbody>
+                    ${grp.visibleRows
+                      .map(
+                        (row) => `
+                      <tr>
+                        ${row
+                          .map((cell, idx) => `<td>${renderCheatsheetCell(cell, codeSet.has(idx), q)}</td>`)
+                          .join('')}
+                      </tr>`
+                      )
+                      .join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>`;
+        })
+        .join('');
 
-    if (apis.length > 0) {
       html += `
-        <section id="cs-apis">
-          <h2 class="chapter-title" style="margin-bottom: 12px;">Cú pháp Python / NumPy / Pandas / Sklearn hay thi</h2>
+        <section id="${sec.id}" class="cs-section">
+          <h2 class="chapter-title" style="margin-bottom: 8px;">${escapeHtml(sec.title)}</h2>
+          ${sec.intro ? `<p class="cs-note">${highlightHtml(escapeHtml(sec.intro), q)}</p>` : ''}
+          ${groupsHtml}
+        </section>`;
+    });
+
+    if (extraApis.length > 0) {
+      html += `
+        <section id="cs-extra" class="cs-section">
+          <h2 class="chapter-title" style="margin-bottom: 12px;">Tiền xử lý, Tái cấu trúc &amp; Trực quan hóa (Ch.5–7)</h2>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr><th>Nhóm</th><th>Cú pháp trọng tâm</th><th>Hành vi cần nhớ</th></tr>
               </thead>
               <tbody>
-                ${apis
+                ${extraApis
                   .map(
                     (a) => `
                   <tr>
@@ -355,12 +434,27 @@
     }
 
     els.root.innerHTML = html;
+    bindCheatSheetChips();
+  }
+
+  function bindCheatSheetChips() {
+    els.root.querySelectorAll('[data-cs-chip]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.csFilter = btn.getAttribute('data-cs-chip');
+        if (state.query.trim()) {
+          state.query = '';
+          els.searchInput.value = '';
+          els.searchClearBtn.hidden = true;
+        }
+        state.activeTocId = '';
+        renderCheatsheet();
+      });
+    });
   }
 
   function renderTraps() {
     const q = state.query;
     const items = DATA.traps.filter((t) => {
-      if (state.cramOnly && !t.cram) return false;
       if (!q.trim()) return true;
       return matchesQuery([t.title, t.prompt, t.code || '', t.answer, t.source].join(' '), q);
     });
@@ -500,12 +594,6 @@
       els.searchInput.value = '';
       els.searchClearBtn.hidden = true;
       els.searchInput.focus();
-      render();
-    });
-
-    els.cramToggleBtn.addEventListener('click', () => {
-      state.cramOnly = !state.cramOnly;
-      els.cramToggleBtn.setAttribute('aria-pressed', String(state.cramOnly));
       render();
     });
 

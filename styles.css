@@ -214,7 +214,7 @@ a {
   margin-left: auto;
 }
 
-.icon-btn, .cram-btn, .print-btn {
+.icon-btn, .print-btn {
   min-height: 44px;
   min-width: 44px;
   padding: 0 10px;
@@ -233,15 +233,9 @@ a {
   transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
-.icon-btn:hover, .cram-btn:hover, .print-btn:hover {
+.icon-btn:hover, .print-btn:hover {
   border-color: var(--border-strong);
   background: var(--border);
-}
-
-.cram-btn[aria-pressed="true"] {
-  background: var(--warn-soft);
-  color: var(--warn-accent);
-  border-color: var(--warn-border);
 }
 
 .icon-moon { display: none; }
@@ -679,6 +673,79 @@ tr:last-child td { border-bottom: none; }
   min-width: 190px;
 }
 
+/* Cheat Sheet: Chip bar & Command Sections */
+.cs-chip-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cs-chip {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.cs-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.cs-chip.is-active {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+
+.cs-section {
+  margin-bottom: 28px;
+}
+
+.cs-group {
+  margin-bottom: 18px;
+}
+
+.cs-subtitle {
+  margin: 14px 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cs-note {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.code-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.cs-trap {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--warn-accent);
+  font-weight: 600;
+}
+
 /* Active Recall / Trap Cards */
 .trap-card {
   background: var(--bg-surface);
@@ -819,7 +886,6 @@ mark {
     font-size: 0.84rem;
     text-align: center;
   }
-  .cram-label { display: none; }
   .chapter-block { padding: 16px; }
 }
 
@@ -862,12 +928,13 @@ mark {
 }
 
 @media print {
-  .topbar, .sidebar, .read-progress, .copy-ai-btn, .done-toggle, .trap-hint, .status-banner, .toast {
+  .topbar, .sidebar, .read-progress, .copy-ai-btn, .done-toggle, .trap-hint, .status-banner, .toast, .cs-chip-bar {
     display: none !important;
   }
   body { background: #FFFFFF; color: #000000; padding: 0; }
   .app-shell { display: block; padding: 0; }
   .main-content { max-width: 100%; }
+  .cs-subtitle { break-after: avoid; }
   .chapter-block, .trap-card {
     box-shadow: none;
     border: 1px solid #CBD5E1;

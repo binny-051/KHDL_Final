@@ -9,14 +9,14 @@
 
 ## 1. Mục tiêu và yêu cầu chính của website
 
-- Xây dựng web tĩnh **"Sổ tay ôn thi Khoa học dữ liệu (NEU)"** phục vụ ôn tập nhanh và tra cứu trước kỳ thi trên **iPhone (`375px`), iPad (`768px`) và Laptop (`1440px`)**.
-- Gồm 3 khu vực nội dung chính:
-  1. **Tóm tắt 12 chương** (mỗi chương 5–7 ý cốt lõi + nhãn `Trọng tâm` + ghi chú bổ sung từ `Giáo trình.pdf`).
-  2. **Cheat Sheet** (bảng công thức đánh giá/chuẩn hóa, ma trận Feature Scaling theo mô hình, bảng API Python/NumPy/Pandas/Scikit-learn).
-  3. **Bẫy & Đoán Code** (thẻ Active Recall chạm để lật đáp án, trích từ ví dụ thật trong tài liệu).
+- Xây dựng web tĩnh **"Sổ tay ôn thi Khoa học dữ liệu (NEU)"** phục vụ ôn tập nhanh và tra cứu trước kỳ thi cuối kỳ trên **iPhone (`375px`), iPad (`768px`) và Laptop (`1440px`)**.
+- Phạm vi nội dung đã chốt lại theo **`Review KHDL_Python.docx` (7 chuyên đề + Phụ lục 10 điểm bẫy)** và 3 tệp tổng hợp câu lệnh `.docx` (`[KHDL] Python.docx`, `[KHDL] Thư viện numpy.docx`, `[KHDL] Thư viện pandas.docx`):
+  1. **Tóm tắt 7 chương** (Tổng quan KHDL, Python cơ bản, NumPy, Pandas, I/O & Tiền xử lý, MultiIndex/Merge/Reshaping, Matplotlib & Seaborn) + nhãn `Trọng tâm`.
+  2. **Cheat Sheet** (3 công thức chuẩn hóa thang đo Ch.5, 3 section câu lệnh `Python` / `NumPy` / `Pandas`, bảng Ch.5–7, kèm thanh chip lọc nhanh 1 chạm).
+  3. **Bẫy & Đoán Code** (11 thẻ Active Recall bao quát đủ 10 điểm Phụ lục + bẫy trực quan hóa Ch.7).
 - Yêu cầu phi chức năng:
   - HTML/CSS/JS thuần, không backend, không build step, không thư viện runtime ngoài.
-  - 100% nội dung học thuật đối chiếu từ 13 tệp PDF trong `reference/` (qua bản trích xuất `graphify-out/texts/*.txt`), ưu tiên `Giáo trình.pdf` nếu có khác biệt diễn đạt nhỏ.
+  - 100% nội dung học thuật đối chiếu từ `reference/` (13 PDF + 4 `.docx`, qua `graphify-out/texts/*.txt`).
   - Tuyệt đối không đưa `reference/` và `graphify-out/` lên GitHub.
 
 ---
@@ -43,20 +43,18 @@
 
 ## 3. Những chức năng đã hoàn thành
 
-- **Dữ liệu học thuật (`data.js` — 664 dòng):**
-  - 12 chương với tổng cộng **71 ý tóm tắt** (trong đó **46 ý `cram: true`**) và callout bổ sung từ `Giáo trình.pdf`.
-  - Cheat Sheet gồm **14 công thức** (13 trọng tâm), **5 dòng ma trận Feature Scaling**, và **12 dòng API** (9 trọng tâm).
-  - **12 thẻ Bẫy & Đoán Code** (9 trọng tâm) với ví dụ/ngữ cảnh trích đúng từ `reference/`.
+- **Dữ liệu học thuật (`data.js`):**
+  - **7 chương** bám sát `Review KHDL_Python.docx` (đã loại bỏ các chương Học máy ngoài phạm vi thi cuối kỳ).
+  - **Cheat Sheet** gồm **3 công thức chuẩn hóa thang đo (Ch.5)**, **3 section câu lệnh (`Python`, `NumPy`, `Pandas`)** từ 3 tệp `.docx` kèm bẫy đề thi, và **6 dòng Tiền xử lý & Trực quan hóa (Ch.5–7)**.
+  - **11 thẻ Bẫy & Đoán Code** bao quát đủ 10 điểm Phụ lục + bẫy trực quan hóa Ch.7.
 - **Giao diện & tương tác (`index.html`, `styles.css`, `app.js`):**
-  - Điều hướng 3 tab: `Tóm tắt 12 chương`, `Cheat Sheet`, `Bẫy & Đoán Code`.
-  - Tìm kiếm tức thì toàn tab, phím tắt `/`, nút xóa nhanh và tô sáng kết quả bằng `<mark>`.
-  - **Cram Mode (`Trọng tâm`)** lọc nhanh các mục trọng tâm hay ra thi; thanh banner trạng thái hiển thị số lượng kết quả lọc.
-  - **Active Recall** chạm để lật/đóng đáp án ở tab `Bẫy & Đoán Code`.
-  - Đánh dấu **Đã ôn** cho từng chương + thanh tiến độ `X / 12`, lưu bền vững qua `localStorage` (`khdl_done_chapters_v1`).
-  - Nút **Copy ngữ cảnh hỏi AI** trên thẻ chương/bẫy (định dạng sẵn để dùng cùng `AGENT.md`) kèm toast thông báo.
-  - Chế độ **Sáng/Tối (Light/Dark)** lưu `localStorage` (`khdl_theme_v1`) và nhận diện `prefers-color-scheme`.
-  - Thanh tiến độ đọc phía trên cùng, sidebar mục lục ghim cố định trên Desktop/iPad và drawer trượt trên Mobile (`< 768px`), nút `In PDF` + CSS `@media print`.
-  - Hoàn thiện thẩm mỹ **Editorial Paper** (commit `1d8ef92`): bảng màu giấy ấm `#F9F9F7` / tối `#0C111D`, logo & favicon inline SVG, masthead tóm tắt đầu trang, badge monospace `CH 01`–`CH 12`, đổ bóng thẻ phân lớp.
+  - Điều hướng 3 tab: `Tóm tắt 7 chương`, `Cheat Sheet`, `Bẫy & Đoán Code`.
+  - Thanh chip lọc 1 chạm trên Cheat Sheet (`Tất cả`, `Công thức`, `Python`, `NumPy`, `Pandas`, `Ch.5–7`); tìm kiếm (`/`) vẫn quét toàn bộ 6 nhóm.
+  - Đã xóa nút lọc chế độ Trọng tâm trên topbar theo yêu cầu, giữ nguyên các nhãn nhỏ `Trọng tâm` trên từng ý quan trọng.
+  - Active Recall lật thẻ, đánh dấu **Đã ôn** (`0 / 7`, lọc sạch ID cũ từ `localStorage`), **Copy AI**, **Light/Dark**, `In PDF`.
+- **Offline & Hạ tầng (`sw.js`, `graphify-out/`):**
+  - Service Worker nâng lên `CACHE_NAME = 'khdl-study-v4'`.
+  - Knowledge graph `graphify-out/` đã cập nhật đủ 17 tệp (`13` PDF + `4` `.docx`) với **412 nodes · 622 edges · 16 communities**.
 - **Offline & Triển khai (`sw.js`, `.github/workflows/deploy-pages.yml`):**
   - Service Worker `network-first` cache 5 tài nguyên lõi (`./`, `index.html`, `styles.css`, `data.js`, `app.js`).
   - Đã cấu hình Git cục bộ, kiểm tra `git ls-files` sạch (chỉ 9 file mã nguồn/tài liệu, không chứa `reference/` hay `graphify-out/`), và push thành công lên `origin/main`.
