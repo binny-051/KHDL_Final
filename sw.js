@@ -1,9 +1,10 @@
-const CACHE_NAME = 'khdl-study-v4';
+const CACHE_NAME = 'khdl-study-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './data.js',
+  './exam-data.js',
   './app.js'
 ];
 

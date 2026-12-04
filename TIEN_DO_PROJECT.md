@@ -1,8 +1,8 @@
 # Tiến độ dự án: Sổ tay ôn thi Khoa học dữ liệu (`KHDL_Final`)
 
-- **Cập nhật lần cuối:** 02/12/2026
+- **Cập nhật lần cuối:** 12/05/2026
 - **Workspace cục bộ:** `c:\Users\Admin\OneDrive\Tài liệu\KHDL\Ôn_Thi_KHDL`
-- **Repository GitHub:** `https://github.com/binny-051/KHDL_Final.git` (nhánh `main`, HEAD: `1d8ef92`)
+- **Repository GitHub:** `https://github.com/binny-051/KHDL_Final.git` (nhánh `main`, HEAD đã push: `457a0c3`)
 - **GitHub Pages (Live):** `https://binny-051.github.io/KHDL_Final/` (đã xác nhận hoạt động HTTP `200 OK`)
 
 ---
@@ -13,7 +13,7 @@
 - Phạm vi nội dung đã chốt lại theo **`Review KHDL_Python.docx` (7 chuyên đề + Phụ lục 10 điểm bẫy)** và 3 tệp tổng hợp câu lệnh `.docx` (`[KHDL] Python.docx`, `[KHDL] Thư viện numpy.docx`, `[KHDL] Thư viện pandas.docx`):
   1. **Tóm tắt 7 chương** (Tổng quan KHDL, Python cơ bản, NumPy, Pandas, I/O & Tiền xử lý, MultiIndex/Merge/Reshaping, Matplotlib & Seaborn) + nhãn `Trọng tâm`.
   2. **Cheat Sheet** (3 công thức chuẩn hóa thang đo Ch.5, 3 section câu lệnh `Python` / `NumPy` / `Pandas`, bảng Ch.5–7, kèm thanh chip lọc nhanh 1 chạm).
-  3. **Bẫy & Đoán Code** (11 thẻ Active Recall bao quát đủ 10 điểm Phụ lục + bẫy trực quan hóa Ch.7).
+  3. **Ôn thi vẹt** (đồng bộ nguyên văn từ `FORMAT_DE.md` qua `sync_exam.py` → `exam-data.js`: 122 câu tính đến thời điểm đồng bộ, lọc chéo 2 hàng AND, gom cụm Nhóm tương tự, tìm kiếm `/` và chế độ Tự dò A/B/C/D tại chỗ).
 - Yêu cầu phi chức năng:
   - HTML/CSS/JS thuần, không backend, không build step, không thư viện runtime ngoài.
   - 100% nội dung học thuật đối chiếu từ `reference/` (13 PDF + 4 `.docx`, qua `graphify-out/texts/*.txt`).
@@ -28,13 +28,16 @@
 ├── .github/workflows/deploy-pages.yml   # GitHub Actions tự động deploy thư mục gốc lên GitHub Pages khi push main
 ├── .gitignore                           # Loại trừ reference/, graphify-out/, .DS_Store, Thumbs.db, desktop.ini
 ├── AGENT.md                             # Hướng dẫn cố vấn AI chữa đề trắc nghiệm (tra graphify-out -> đối chiếu texts -> 4 mục chuẩn)
+├── FORMAT_DE.md                         # Ngân hàng câu hỏi nguyên văn ("Ôn thi vẹt")
+├── sync_exam.py                         # Script đồng bộ FORMAT_DE.md -> exam-data.js kèm assert kiểm lỗi
 ├── SPEC.md                              # Đặc tả kỹ thuật đã duyệt của website
 ├── TIEN_DO_PROJECT.md                   # File tổng hợp tiến độ hiện tại
 ├── index.html                           # Khung HTML5 ngữ nghĩa, favicon SVG, thanh topbar, 3 tab, sidebar/drawer, main root
 ├── styles.css                           # Design tokens Light/Dark ("Editorial Paper"), responsive 3 breakpoint, @media print
-├── data.js                              # Dữ liệu tĩnh window.STUDY_DATA (12 chương, Cheat Sheet, 12 thẻ Bẫy)
-├── app.js                               # Render DOM, chuyển tab, tìm kiếm (/), highlight <mark>, Cram Mode, lật thẻ, Copy AI, localStorage
-├── sw.js                                # Service Worker chiến lược network-first (CACHE_NAME = 'khdl-study-v2')
+├── data.js                              # Dữ liệu tĩnh window.STUDY_DATA (7 chương, Cheat Sheet)
+├── exam-data.js                         # Dữ liệu tĩnh window.EXAM_DATA (ngân hàng câu hỏi Ôn thi vẹt từ FORMAT_DE.md)
+├── app.js                               # Render DOM, chuyển tab, tìm kiếm (/), highlight <mark>, Tự dò, Copy AI, localStorage
+├── sw.js                                # Service Worker chiến lược network-first (CACHE_NAME = 'khdl-study-v6')
 ├── reference/                           # [GITIGNORED] 13 tệp PDF gốc (~33.54 MB)
 └── graphify-out/                        # [GITIGNORED] Knowledge graph (381 nodes, 502 edges) và texts/*.txt trích xuất từ 13 PDF
 ```
@@ -44,16 +47,22 @@
 ## 3. Những chức năng đã hoàn thành
 
 - **Dữ liệu học thuật (`data.js`):**
-  - **7 chương** bám sát `Review KHDL_Python.docx` (đã loại bỏ các chương Học máy ngoài phạm vi thi cuối kỳ).
+  - **7 chương** bám sát `Review KHDL_Python.docx` (tách đủ **21 tiểu mục `1.1`–`7.3`**, **46 khối nội dung độc lập**, **9 khối code minh họa** và **6 bảng so sánh** đặt đúng tiểu mục).
   - **Cheat Sheet** gồm **3 công thức chuẩn hóa thang đo (Ch.5)**, **3 section câu lệnh (`Python`, `NumPy`, `Pandas`)** từ 3 tệp `.docx` kèm bẫy đề thi, và **6 dòng Tiền xử lý & Trực quan hóa (Ch.5–7)**.
   - **11 thẻ Bẫy & Đoán Code** bao quát đủ 10 điểm Phụ lục + bẫy trực quan hóa Ch.7.
 - **Giao diện & tương tác (`index.html`, `styles.css`, `app.js`):**
   - Điều hướng 3 tab: `Tóm tắt 7 chương`, `Cheat Sheet`, `Bẫy & Đoán Code`.
-  - Thanh chip lọc 1 chạm trên Cheat Sheet (`Tất cả`, `Công thức`, `Python`, `NumPy`, `Pandas`, `Ch.5–7`); tìm kiếm (`/`) vẫn quét toàn bộ 6 nhóm.
+  - Bố cục đọc thoáng (`880px` trên Laptop), mỗi điểm kiến thức tách thành card nhỏ độc lập (`point-lead` + `point-body` + `.mini-code`), thanh chip lọc 1 chạm (`Tất cả`, `Ch.1`–`Ch.7`) và mục lục tiểu mục con trên Sidebar/Drawer.
+  - Thanh chip lọc 1 chạm trên Cheat Sheet (`Tất cả`, `Công thức`, `Python`, `NumPy`, `Pandas`, `Ch.5–7`); tìm kiếm (`/`) quét xuyên suốt toàn bộ tab.
   - Đã xóa nút lọc chế độ Trọng tâm trên topbar theo yêu cầu, giữ nguyên các nhãn nhỏ `Trọng tâm` trên từng ý quan trọng.
   - Active Recall lật thẻ, đánh dấu **Đã ôn** (`0 / 7`, lọc sạch ID cũ từ `localStorage`), **Copy AI**, **Light/Dark**, `In PDF`.
+- **Tab 3 `Ôn thi vẹt` (`sync_exam.py`, `exam-data.js`, `app.js`, `styles.css`):**
+  - Đồng bộ tự động từ `FORMAT_DE.md` qua `python sync_exam.py` (122 câu tính đến thời điểm kiểm thử: 21 Ghi nhớ, 5 nhóm = 20 câu tương tự, 38 Khả năng cao, 44 keyword lặp ≥ 2 câu).
+  - Bộ lọc 2 hàng kết hợp chéo (AND): Hàng 1 (`Tất cả`, `Ghi nhớ trọng tâm`, `Câu tương tự`, `KHẢ NĂNG CAO`) + Hàng 2 (thanh cuộn ngang các chip Keyword).
+  - Bấm badge `Nhóm #N` trên thẻ câu hỏi để cô lập ngay cụm 4 câu liên kết; Sidebar gom cụm nhảy nhanh theo 20 câu hoặc theo 5 Nhóm tương tự.
+  - Mặc định hiện sẵn đáp án đúng; bật **Tự dò (Ẩn đáp án)** để bấm chọn A/B/C/D chấm đúng/sai tại chỗ kèm bộ đếm điểm, nút `Xem đáp án` và `Làm lại`.
 - **Offline & Hạ tầng (`sw.js`, `graphify-out/`):**
-  - Service Worker nâng lên `CACHE_NAME = 'khdl-study-v4'`.
+  - Service Worker nâng lên `CACHE_NAME = 'khdl-study-v6'` và cache thêm `./exam-data.js`.
   - Knowledge graph `graphify-out/` đã cập nhật đủ 17 tệp (`13` PDF + `4` `.docx`) với **412 nodes · 622 edges · 16 communities**.
 - **Offline & Triển khai (`sw.js`, `.github/workflows/deploy-pages.yml`):**
   - Service Worker `network-first` cache 5 tài nguyên lõi (`./`, `index.html`, `styles.css`, `data.js`, `app.js`).
