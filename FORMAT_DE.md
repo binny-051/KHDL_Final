@@ -1,12 +1,12 @@
 # Ngân hàng câu hỏi nguyên văn ("Ôn thi vẹt")
 
-Tổng hợp nguyên văn các câu hỏi trắc nghiệm và phương án trả lời người dùng đã gửi (tính đến hiện tại: **123 câu**).
+Tổng hợp nguyên văn các câu hỏi trắc nghiệm và phương án trả lời người dùng đã gửi (tính đến hiện tại: **126 câu**).
 
 > **Ghi chú đưa lên web (chờ lệnh người dùng):** Khi có yêu cầu, tạo **Tab 3 riêng tên `Ôn thi vẹt`** (cạnh `Tóm tắt 7 chương` và `Cheat Sheet`), gồm **2 hàng lọc rõ ràng**: hàng 1 gồm `[Tất cả]` + thẻ `[⭐ Ghi nhớ trọng tâm (N)]` + thẻ `[🔗 Câu tương tự (M nhóm)]` (bấm vào gom theo từng cụm nhóm để ôn liền mạch, đồng thời trên mỗi câu có badge `🔗 Nhóm #N` bấm để xem ngay cả cụm 4 câu liên kết) + thẻ `[🔥 KHẢ NĂNG CAO (K)]`; hàng 2 là các chip Keyword hay lặp (bấm vào lọc ngay các câu chứa keyword đó), kèm nút ẩn/hiện đáp án để tự dò bài và tìm kiếm nhanh bằng ô tìm kiếm sẵn có.
 
 ---
 
-## ⭐ Danh sách Ghi nhớ trọng tâm (22 câu)
+## ⭐ Danh sách Ghi nhớ trọng tâm (23 câu)
 - **Câu 10** (`MultiIndex`, `xs`)
 - **Câu 14** (`List Comprehension`, `vòng lặp`)
 - **Câu 15** (`MultiIndex`, `swaplevel`)
@@ -29,6 +29,7 @@ Tổng hợp nguyên văn các câu hỏi trắc nghiệm và phương án trả
 - **Câu 111** (`Đọc/ghi dữ liệu`, `Web Scraping`)
 - **Câu 122** (`axis`, `sum`, `mean`)
 - **Câu 123** (`binning`, `làm sạch dữ liệu`)
+- **Câu 125** (`học máy`, `Linear Regression`, `Logistic Regression`)
 
 ---
 
@@ -41,8 +42,8 @@ Tổng hợp nguyên văn các câu hỏi trắc nghiệm và phương án trả
 
 ---
 
-## 🔥 Danh sách KHẢ NĂNG CAO (từ Câu 85 trở đi — 39 câu)
-- Câu 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123
+## 🔥 Danh sách KHẢ NĂNG CAO (từ Câu 85 trở đi — 42 câu)
+- Câu 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126
 
 ---
 
@@ -942,3 +943,24 @@ Tổng hợp nguyên văn các câu hỏi trắc nghiệm và phương án trả
 - **C) Giảm nhiễu của dữ liệu ✅**
 - D) Tăng số chiều
 - *Keywords:* `binning`, `làm sạch dữ liệu`
+
+**Câu 124:** [🔥 KHẢ NĂNG CAO] Câu 26. Câu 21: Trong Python, lệnh kiểm tra "a" có phải là một key trong dictionary d là gì?
+- A) `"a" in d.keys()`
+- **B) `"a" in d` ✅**
+- C) `d.contains("a")`
+- D) `"a" in d.get_keys()`
+- *Keywords:* `dict`, `toán tử in`
+
+**Câu 125:** [⭐ GHI NHỚ] [🔥 KHẢ NĂNG CAO] Câu 28. Câu 14: Linear Regression khác với Logistic Regression cơ bản ở điểm nào về Output?
+- **A) Linear ra số liên tục, Logistic ra xác suất/phân loại ✅**
+- B) Cả hai đều ra phân loại
+- C) Cả hai đều ra số liên tục
+- D) Linear ra phân loại, Logistic ra số liên tục
+- *Keywords:* `học máy`, `Linear Regression`, `Logistic Regression`
+
+**Câu 126:** [🔥 KHẢ NĂNG CAO] Câu 32. Câu 20: Giả sử bạn muốn dạy máy tính phân biệt giữa ‘thư rác’ và ‘thư thường’. Bạn cung cấp cho máy hàng nghìn email đã được dán nhãn sẵn là ‘rác’ hoặc ‘thường’. Đây là ví dụ của loại hình học máy nào?
+- A) Học không giám sát (Unsupervised Learning).
+- B) Học củng cố (Reinforcement Learning).
+- **C) Học có giám sát (Supervised Learning). ✅**
+- D) Học sâu (Deep Learning).
+- *Keywords:* `học máy`, `Supervised Learning`

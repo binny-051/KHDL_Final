@@ -1,6 +1,6 @@
 // Auto-generated from FORMAT_DE.md by sync_exam.py
 window.EXAM_DATA = {
-  "total": 123,
+  "total": 126,
   "groups": [
     {
       "id": 1,
@@ -77,6 +77,10 @@ window.EXAM_DATA = {
       "count": 3
     },
     {
+      "label": "học máy",
+      "count": 3
+    },
+    {
       "label": "list",
       "count": 3
     },
@@ -141,6 +145,10 @@ window.EXAM_DATA = {
       "count": 2
     },
     {
+      "label": "dict",
+      "count": 2
+    },
+    {
       "label": "ExcelWriter",
       "count": 2
     },
@@ -186,6 +194,10 @@ window.EXAM_DATA = {
     },
     {
       "label": "sort_values",
+      "count": 2
+    },
+    {
+      "label": "toán tử in",
       "count": 2
     },
     {
@@ -4047,6 +4059,100 @@ window.EXAM_DATA = {
       "keywords": [
         "binning",
         "làm sạch dữ liệu"
+      ]
+    },
+    {
+      "num": 124,
+      "stem": "Trong Python, lệnh kiểm tra \"a\" có phải là một key trong dictionary d là gì?",
+      "code": "",
+      "options": [
+        {
+          "label": "A",
+          "text": "`\"a\" in d.keys()`"
+        },
+        {
+          "label": "B",
+          "text": "`\"a\" in d`"
+        },
+        {
+          "label": "C",
+          "text": "`d.contains(\"a\")`"
+        },
+        {
+          "label": "D",
+          "text": "`\"a\" in d.get_keys()`"
+        }
+      ],
+      "answerIdx": 1,
+      "memo": false,
+      "hot": true,
+      "group": null,
+      "keywords": [
+        "dict",
+        "toán tử in"
+      ]
+    },
+    {
+      "num": 125,
+      "stem": "Linear Regression khác với Logistic Regression cơ bản ở điểm nào về Output?",
+      "code": "",
+      "options": [
+        {
+          "label": "A",
+          "text": "Linear ra số liên tục, Logistic ra xác suất/phân loại"
+        },
+        {
+          "label": "B",
+          "text": "Cả hai đều ra phân loại"
+        },
+        {
+          "label": "C",
+          "text": "Cả hai đều ra số liên tục"
+        },
+        {
+          "label": "D",
+          "text": "Linear ra phân loại, Logistic ra số liên tục"
+        }
+      ],
+      "answerIdx": 0,
+      "memo": true,
+      "hot": true,
+      "group": null,
+      "keywords": [
+        "học máy",
+        "Linear Regression",
+        "Logistic Regression"
+      ]
+    },
+    {
+      "num": 126,
+      "stem": "Giả sử bạn muốn dạy máy tính phân biệt giữa ‘thư rác’ và ‘thư thường’. Bạn cung cấp cho máy hàng nghìn email đã được dán nhãn sẵn là ‘rác’ hoặc ‘thường’. Đây là ví dụ của loại hình học máy nào?",
+      "code": "",
+      "options": [
+        {
+          "label": "A",
+          "text": "Học không giám sát (Unsupervised Learning)."
+        },
+        {
+          "label": "B",
+          "text": "Học củng cố (Reinforcement Learning)."
+        },
+        {
+          "label": "C",
+          "text": "Học có giám sát (Supervised Learning)."
+        },
+        {
+          "label": "D",
+          "text": "Học sâu (Deep Learning)."
+        }
+      ],
+      "answerIdx": 2,
+      "memo": false,
+      "hot": true,
+      "group": null,
+      "keywords": [
+        "học máy",
+        "Supervised Learning"
       ]
     }
   ]

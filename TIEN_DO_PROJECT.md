@@ -13,7 +13,7 @@
 - Phạm vi nội dung đã chốt lại theo **`Review KHDL_Python.docx` (7 chuyên đề + Phụ lục 10 điểm bẫy)** và 3 tệp tổng hợp câu lệnh `.docx` (`[KHDL] Python.docx`, `[KHDL] Thư viện numpy.docx`, `[KHDL] Thư viện pandas.docx`):
   1. **Tóm tắt 7 chương** (Tổng quan KHDL, Python cơ bản, NumPy, Pandas, I/O & Tiền xử lý, MultiIndex/Merge/Reshaping, Matplotlib & Seaborn) + nhãn `Trọng tâm`.
   2. **Cheat Sheet** (3 công thức chuẩn hóa thang đo Ch.5, 3 section câu lệnh `Python` / `NumPy` / `Pandas`, bảng Ch.5–7, kèm thanh chip lọc nhanh 1 chạm).
-  3. **Ôn thi vẹt** (đồng bộ nguyên văn từ `FORMAT_DE.md` qua `sync_exam.py` → `exam-data.js`: 122 câu tính đến thời điểm đồng bộ, lọc chéo 2 hàng AND, gom cụm Nhóm tương tự, tìm kiếm `/` và chế độ Tự dò A/B/C/D tại chỗ).
+  3. **Ôn thi vẹt** (đồng bộ nguyên văn từ `FORMAT_DE.md` qua `sync_exam.py` → `exam-data.js`: 126 câu tính đến thời điểm đồng bộ, lọc chéo 2 hàng AND, gom cụm Nhóm tương tự, tìm kiếm `/` và chế độ Tự dò A/B/C/D tại chỗ).
 - Yêu cầu phi chức năng:
   - HTML/CSS/JS thuần, không backend, không build step, không thư viện runtime ngoài.
   - 100% nội dung học thuật đối chiếu từ `reference/` (13 PDF + 4 `.docx`, qua `graphify-out/texts/*.txt`).
@@ -57,7 +57,7 @@
   - Đã xóa nút lọc chế độ Trọng tâm trên topbar theo yêu cầu, giữ nguyên các nhãn nhỏ `Trọng tâm` trên từng ý quan trọng.
   - Active Recall lật thẻ, đánh dấu **Đã ôn** (`0 / 7`, lọc sạch ID cũ từ `localStorage`), **Copy AI**, **Light/Dark**, `In PDF`.
 - **Tab 3 `Ôn thi vẹt` (`sync_exam.py`, `exam-data.js`, `app.js`, `styles.css`):**
-  - Đồng bộ tự động từ `FORMAT_DE.md` qua `python sync_exam.py` (122 câu tính đến thời điểm kiểm thử: 21 Ghi nhớ, 5 nhóm = 20 câu tương tự, 38 Khả năng cao, 44 keyword lặp ≥ 2 câu).
+  - Đồng bộ tự động từ `FORMAT_DE.md` qua `python sync_exam.py` (126 câu tính đến thời điểm đồng bộ: 23 Ghi nhớ, 5 nhóm = 20 câu tương tự, 42 Khả năng cao, 47 keyword lặp ≥ 2 câu).
   - Bộ lọc 2 hàng kết hợp chéo (AND): Hàng 1 (`Tất cả`, `Ghi nhớ trọng tâm`, `Câu tương tự`, `KHẢ NĂNG CAO`) + Hàng 2 (thanh cuộn ngang các chip Keyword).
   - Bấm badge `Nhóm #N` trên thẻ câu hỏi để cô lập ngay cụm 4 câu liên kết; Sidebar gom cụm nhảy nhanh theo 20 câu hoặc theo 5 Nhóm tương tự.
   - Mặc định hiện sẵn đáp án đúng; bật **Tự dò (Ẩn đáp án)** để bấm chọn A/B/C/D chấm đúng/sai tại chỗ kèm bộ đếm điểm, nút `Xem đáp án` và `Làm lại`.
